@@ -2,352 +2,309 @@
 (function(){
   'use strict';
 
-  // data arrays will be populated from CSVs (in millions of hectares)
-  let years = [];
-  let urbanData = [];
-  let soyData = [];
-  let riceData = [];
-  let caneData = [];
-  let dataLoaded = false;
-
-  let chartsInited = false;
-  let urbanChart = null;
-  let agricultureChart = null;
+  let chartsRequested = false;
 
   function qs(sel, ctx=document) { return ctx.querySelector(sel); }
   function qsa(sel, ctx=document) { return Array.from(ctx.querySelectorAll(sel)); }
 
-  function initCharts(){
-    if (chartsInited) return;
-    chartsInited = true;
-
-    // urbanGrowthChart
-    const ctxUrban = qs('#urbanGrowthChart');
-    if (ctxUrban) {
-      urbanChart = new Chart(ctxUrban.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels: years,
-          datasets: [{
-            label: 'Área Urbanizada (milhões ha)',
-            data: urbanData,
-            borderColor: '#0b7285',
-            backgroundColor: 'rgba(11,114,133,0.08)',
-            tension: 0.25,
-            pointRadius:4,
-            pointBackgroundColor:'#0b7285'
-          }]
+  function initCharts(Chart, [urbanCanvas, agricultureCanvas], data){
+    const { years, urbanData, soyData, riceData, caneData } = data;
+    const options = {
+      responsive: true,
+      maintainAspectRatio: false,
+      spanGaps: false,
+      locale: 'pt-BR',
+      animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 250 },
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: {
+          title: { display: true, text: 'Ano' },
+          ticks: { color: '#526257', maxTicksLimit: 8, maxRotation: 0 }
         },
-        options: {
-          responsive:true,
-          maintainAspectRatio:false,
-          animation:{duration:400},
-          plugins:{legend:{display:true}},
-          scales:{
-            x:{title:{display:true,text:'Ano'}},
-            y:{title:{display:true,text:'Milhões de hectares'}}
-          }
+        y: {
+          title: { display: true, text: 'Milhões de hectares' },
+          ticks: { color: '#526257' }
         }
-      });
-    }
+      }
+    };
 
-    // agricultureChart
-    const ctxAg = qs('#agricultureChart');
-    if (ctxAg) {
-      agricultureChart = new Chart(ctxAg.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels: years,
-          datasets: [
-            {label:'Soja (milhões ha)', data: soyData, borderColor:'#105b52', backgroundColor:'rgba(16,91,82,0.06)', tension:0.25, pointRadius:3},
-            {label:'Arroz (milhões ha)', data: riceData, borderColor:'#d97706', backgroundColor:'rgba(217,119,6,0.06)', tension:0.25, pointRadius:3},
-            {label:'Cana (milhões ha)', data: caneData, borderColor:'#0b7285', backgroundColor:'rgba(11,114,133,0.06)', tension:0.25, pointRadius:3}
-          ]
-        },
-        options: {
-          responsive:true,
-          maintainAspectRatio:false,
-          animation:{duration:400},
-          plugins:{legend:{position:'bottom'}},
-          scales:{x:{title:{display:true,text:'Ano'}},y:{title:{display:true,text:'Milhões de hectares'}}}
-        }
-      });
-    }
+    new Chart(urbanCanvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [{
+          label: 'Área urbanizada',
+          data: urbanData,
+          borderColor: '#27644e',
+          backgroundColor: '#27644e',
+          tension: 0.25,
+          pointRadius: 2.5
+        }]
+      },
+      options: { ...options, plugins: { legend: { display: true } } }
+    });
 
-    // after creating charts, schedule a resize/update to stabilize sizes (avoids growth loops)
-    setTimeout(()=>{
-      try{
-        if (urbanChart && typeof urbanChart.resize === 'function') urbanChart.resize();
-        if (agricultureChart && typeof agricultureChart.resize === 'function') agricultureChart.resize();
-        if (urbanChart && typeof urbanChart.update === 'function') urbanChart.update();
-        if (agricultureChart && typeof agricultureChart.update === 'function') agricultureChart.update();
-      }catch(e){ console.warn('Chart resize/update error', e); }
-    }, 120);
+    new Chart(agricultureCanvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [
+          { label: 'Soja', data: soyData, borderColor: '#27644e', backgroundColor: '#27644e', tension: 0.25, pointRadius: 2.5 },
+          { label: 'Arroz', data: riceData, borderColor: '#a45a25', backgroundColor: '#a45a25', borderDash: [5, 4], pointStyle: 'triangle', tension: 0.25, pointRadius: 2.5 },
+          { label: 'Cana-de-açúcar', data: caneData, borderColor: '#365686', backgroundColor: '#365686', borderDash: [10, 4], pointStyle: 'rectRot', tension: 0.25, pointRadius: 2.5 }
+        ]
+      },
+      options: { ...options, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true } } } }
+    });
   }
 
-  // CSV parsing helpers
-  function parseQuotedCSV(text){
-    const lines = text.split(/\r?\n/).filter(l => l.trim());
-    const rows = lines.map(line => {
-      const matches = line.match(/"([^"]*)"/g);
-      if (!matches) return null;
-      return matches.map(s => s.replace(/"/g, ''));
-    }).filter(Boolean);
-    return rows;
+  function parseCSV(text){
+    return text.trim().split(/\r?\n/).filter(line => line.trim()).map(line => {
+      // A trailing separator lets the same pattern read the last field, including empty fields.
+      const record = line + ',';
+      const matches = [...record.matchAll(/[ \t]*(?:"((?:[^"]|"")*)"[ \t]*|([^",]*)),/gy)];
+      const last = matches[matches.length - 1];
+      if (!last || last.index + last[0].length !== record.length) {
+        throw new Error('Linha de CSV inválida.');
+      }
+      return matches.map(([, quoted, unquoted]) => (quoted ?? unquoted).replace(/""/g, '"').trim());
+    });
   }
 
   function numFromBrazilianFormat(s){
-    if (!s) return 0;
-    const cleaned = s.trim();
-    if (cleaned === '-' || cleaned === '') return 0;
-    // remove dots used as thousand separators and possible spaces
-    const digits = cleaned.replace(/\./g,'').replace(/\s/g,'');
-    const n = Number(digits);
-    if (isNaN(n)) return 0;
-    // convert hectares to millions of hectares
-    return n / 1000000;
+    const value = s?.trim();
+    const areaFormat = /^(?:\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:,\d+)?$/;
+    if (!value || !areaFormat.test(value)) return null;
+
+    const hectares = Number(value.replace(/[.\s]/g, '').replace(',', '.'));
+    return Number.isFinite(hectares) ? hectares / 1_000_000 : null;
+  }
+
+  async function loadSeries(path, columns){
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`${path} (HTTP ${response.status})`);
+
+    const [header, ...rows] = parseCSV(await response.text());
+    if (!header || !rows.length) throw new Error(`CSV sem observações: ${path}`);
+
+    const [yearIndex, ...valueIndexes] = ['Ano', ...columns].map(column => {
+      const index = header.indexOf(column);
+      if (index === -1 || index !== header.lastIndexOf(column)) {
+        throw new Error(`Coluna ausente ou duplicada em ${path}: ${column}`);
+      }
+      return index;
+    });
+
+    const observations = new Map();
+    for (const row of rows) {
+      const year = Number(row[yearIndex]);
+      if (row.length > header.length || !/^[1-9]\d{3}$/.test(row[yearIndex]) || observations.has(year)) {
+        throw new Error(`Observação inválida ou ano duplicado em ${path}.`);
+      }
+      observations.set(year, valueIndexes.map(index => numFromBrazilianFormat(row[index])));
+    }
+    return observations;
   }
 
   async function loadData(){
-    if (dataLoaded) return;
-    try{
-      // urban
-      const uResp = await fetch('data/urban.csv');
-      const uText = await uResp.text();
-      const uRows = parseQuotedCSV(uText);
-      years = [];
-      urbanData = [];
-      uRows.slice(1).forEach(r => {
-        const y = Number(r[0]);
-        years.push(y);
-        urbanData.push(numFromBrazilianFormat(r[1]));
-      });
+    const results = await Promise.allSettled([
+      loadSeries('data/urban.csv', ['Área Urbanizada']),
+      loadSeries('data/agriculture.csv', ['Soja', 'Arroz', 'Cana'])
+    ]);
+    const [urban, agriculture] = results.map(result => {
+      if (result.status === 'rejected') throw result.reason;
+      return result.value;
+    });
 
-      // agriculture
-      const aResp = await fetch('data/agriculture.csv');
-      const aText = await aResp.text();
-      const aRows = parseQuotedCSV(aText);
-      // map columns by header (safety)
-      const header = aRows[0];
-      const colIndex = (name) => header.indexOf(name);
-      const idxSoja = colIndex('Soja');
-      const idxCana = colIndex('Cana');
-      const idxArroz = colIndex('Arroz');
-      soyData = [];
-      caneData = [];
-      riceData = [];
-      // ensure years from agriculture align; if agriculture has more rows, prefer that years array
-      const startRows = aRows.slice(1);
-      if (startRows.length > 0){
-        years = startRows.map(r => Number(r[0]));
+    const observedYears = [...urban.keys(), ...agriculture.keys()];
+    const start = Math.min(...observedYears);
+    const end = Math.max(...observedYears);
+    const years = Array.from({ length: end - start + 1 }, (_, index) => start + index);
+    const align = (observations, column) => years.map(year => observations.get(year)?.[column] ?? null);
+
+    return {
+      years,
+      urbanData: align(urban, 0),
+      soyData: align(agriculture, 0),
+      riceData: align(agriculture, 1),
+      caneData: align(agriculture, 2)
+    };
+  }
+
+  function loadChartLibrary(){
+    if (typeof window.Chart === 'function') return Promise.resolve(window.Chart);
+
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+      function fail(){
+        script.remove();
+        reject(new Error('Não foi possível carregar o Chart.js.'));
       }
-      startRows.forEach(r => {
-        soyData.push(numFromBrazilianFormat(r[idxSoja]));
-        caneData.push(numFromBrazilianFormat(r[idxCana]));
-        riceData.push(numFromBrazilianFormat(r[idxArroz]));
-      });
-
-      dataLoaded = true;
-    }catch(err){
-      console.error('Erro ao carregar CSVs:', err);
-      // fallback to small sample if fetch fails
-      years = [1985,1995,2005,2015,2024];
-      urbanData = [1.8,2.2,3.0,4.0,4.69];
-      soyData = [4.488,9.0,18.0,32.0,40.727];
-      riceData = [0.385,0.45,0.65,0.95,1.12617];
-      caneData = [5.0,6.0,7.5,8.2,9.0];
-      dataLoaded = true;
-    }
+      script.addEventListener('load', () => {
+        if (typeof window.Chart === 'function') resolve(window.Chart);
+        else fail();
+      }, { once: true });
+      script.addEventListener('error', fail, { once: true });
+      document.head.appendChild(script);
+    });
   }
 
   async function loadAndInitCharts(){
-    if (chartsInited) return;
-    // ensure Chart.js is loaded
-    if (typeof Chart === 'undefined'){
-      await new Promise((resolve) => {
-        const check = setInterval(()=>{ if (typeof Chart !== 'undefined'){ clearInterval(check); resolve(); } }, 60);
-        setTimeout(()=>resolve(), 3000);
-      });
-    }
-    await loadData();
-    initCharts();
-  }
+    if (chartsRequested) return;
+    chartsRequested = true;
 
-  // Section activation logic
-  function activateSection(id, push=true){
-    const all = qsa('.content-stack main > section');
-    all.forEach(s => s.classList.remove('active'));
-    const target = qs(id);
-    if (target){
-      target.classList.add('active');
-      // smooth scroll into view of the section top within container
-      target.scrollIntoView({behavior:'smooth', block:'start'});
-      if (push) history.replaceState(null,'',id);
-      // initialize charts if section contains them
-      if (id === '#projecoes' || id === '#paradoxo'){
-        // small timeout to allow layout to settle; then load CSVs and init charts
-        setTimeout(()=>{ loadAndInitCharts(); }, 120);
-      }
+    const status = qs('#chart-status');
+    status.textContent = 'Carregando dados dos gráficos…';
+
+    let data;
+    try {
+      data = await loadData();
+    } catch (error) {
+      console.error('Erro ao carregar os dados dos gráficos:', error);
+      status.textContent = 'Não foi possível carregar os dados dos gráficos.';
+      chartsRequested = false;
+      return;
+    }
+
+    const canvases = [qs('#urbanGrowthChart'), qs('#agricultureChart')];
+    const cards = canvases.map(canvas => canvas.closest('.chart-card'));
+    let Chart;
+    try {
+      Chart = await loadChartLibrary();
+      cards.forEach(card => { card.hidden = false; });
+      initCharts(Chart, canvases, data);
+      status.textContent = '';
+    } catch (error) {
+      canvases.forEach(canvas => {
+        Chart?.getChart(canvas)?.destroy();
+      });
+      cards.forEach(card => { card.hidden = true; });
+      console.error('Erro ao exibir os gráficos:', error);
+      status.textContent = 'Não foi possível exibir os gráficos.';
+      chartsRequested = false;
     }
   }
 
   function setupNav(){
-    const links = qsa('.section-nav a');
-    links.forEach(a => {
-      a.addEventListener('click', (ev) => {
-        ev.preventDefault();
-        const href = a.getAttribute('href');
-        activateSection(href, true);
-      });
+    const nav = qs('.section-nav');
+    const menuToggle = qs('.chapter-toggle');
+    const readingNav = qs('.reading-nav');
+    const previous = qs('.previous-chapter');
+    const next = qs('.next-chapter');
+    const currentLabel = qs('.current-chapter');
+
+    const chapters = qsa('a', nav).map(link => {
+      const section = document.getElementById(link.hash.slice(1));
+      const heading = qs('h2', section);
+      heading.tabIndex = -1;
+      return { link, section, heading, title: link.lastElementChild.textContent };
+    });
+    const byHash = new Map(chapters.map(chapter => [chapter.link.hash, chapter]));
+
+    function setMenuOpen(open){
+      menuToggle.setAttribute('aria-expanded', String(open));
+      if (open) menuToggle.scrollIntoView({ block: 'start' });
+    }
+
+    function setReadingLink(control, chapter){
+      control.hidden = !chapter;
+      if (chapter) {
+        control.href = chapter.link.hash;
+        qs('strong', control).textContent = chapter.title;
+      }
+    }
+
+    function showChapter(chapter, { scroll = false, focus = false } = {}){
+      for (const entry of chapters) {
+        const selected = entry === chapter;
+        entry.section.hidden = !selected;
+        entry.section.classList.toggle('active', selected);
+        if (selected) entry.link.setAttribute('aria-current', 'location');
+        else entry.link.removeAttribute('aria-current');
+      }
+
+      const index = chapters.indexOf(chapter);
+      currentLabel.textContent = chapter.title;
+      setReadingLink(previous, chapters[index - 1]);
+      setReadingLink(next, chapters[index + 1]);
+      setMenuOpen(false);
+
+      if (chapter.section.id === 'projecoes') loadAndInitCharts();
+      if (focus) chapter.heading.focus({ preventScroll: true });
+      if (scroll) chapter.heading.scrollIntoView({ block: 'start' });
+    }
+
+    function followChapter(event){
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const hash = event.currentTarget.hash;
+      const chapter = byHash.get(hash);
+      if (!chapter) return;
+
+      event.preventDefault();
+      if (location.hash !== hash) history.pushState(null, '', hash);
+      showChapter(chapter, { scroll: true, focus: true });
+    }
+
+    menuToggle.hidden = false;
+    readingNav.hidden = false;
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    qs('.chapter-sidebar').addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+      setMenuOpen(false);
+      menuToggle.focus();
     });
 
-    // Activate from hash or default to first section
-    const fromHash = location.hash || '#introducao';
-    activateSection(fromHash, false);
+    const controls = [...chapters.map(chapter => chapter.link), previous, next, ...qsa('.hero-actions a')];
+    controls.forEach(control => control.addEventListener('click', followChapter));
+
+    const initial = byHash.get(location.hash);
+    showChapter(initial || chapters[0], { scroll: Boolean(initial) });
+
+    window.addEventListener('hashchange', () => {
+      const chapter = byHash.get(location.hash);
+      if (chapter) showChapter(chapter, { scroll: true, focus: true });
+      else if (!location.hash) {
+        showChapter(chapters[0]);
+        window.scrollTo(0, 0);
+      }
+    });
   }
 
-  // Accordions for subsections: transform each h3 inside an article into a toggle
   function setupAccordions(){
-    const articles = qsa('section article');
-    articles.forEach(article => {
-      const h3 = article.querySelector('h3');
-      if (!h3) return;
+    qsa('#conteudo > section').forEach(section => {
+      qsa(':scope > article', section).forEach((article, index) => {
+        const heading = qs(':scope > h3', article);
+        if (!heading) return;
 
-      // Gather siblings after h3 within the article
-      const panel = document.createElement('div');
-      panel.className = 'accordion-panel';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'accordion-toggle';
+        button.append(...heading.childNodes);
+        heading.appendChild(button);
 
-      let sibling = h3.nextElementSibling;
-      while(sibling){
-        const next = sibling.nextElementSibling;
-        panel.appendChild(sibling);
-        sibling = next;
-      }
+        const panel = document.createElement('div');
+        panel.id = `${section.id}-subsecao-${index + 1}`;
+        panel.className = 'accordion-panel';
+        while (heading.nextSibling) panel.appendChild(heading.nextSibling);
+        article.appendChild(panel);
 
-      // Append panel to article
-      article.appendChild(panel);
-
-      // Make h3 interactive
-      h3.classList.add('accordion-toggle');
-      h3.setAttribute('role','button');
-      h3.setAttribute('tabindex','0');
-      h3.setAttribute('aria-expanded','false');
-      panel.setAttribute('aria-hidden','true');
-
-      function toggleAccordion(open){
-        const isOpen = h3.getAttribute('aria-expanded') === 'true';
-        const shouldOpen = typeof open === 'boolean' ? open : !isOpen;
-        h3.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-        panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
-        if (shouldOpen){
-          panel.style.maxHeight = panel.scrollHeight + 'px';
-        } else {
-          panel.style.maxHeight = '0px';
-        }
-      }
-
-      h3.addEventListener('click', ()=> toggleAccordion());
-      h3.addEventListener('keydown', (e)=>{
-        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleAccordion(); }
+        panel.hidden = index > 0;
+        button.setAttribute('aria-controls', panel.id);
+        button.setAttribute('aria-expanded', String(!panel.hidden));
+        button.addEventListener('click', () => {
+          panel.hidden = !panel.hidden;
+          button.setAttribute('aria-expanded', String(!panel.hidden));
+        });
       });
-
-      // start collapsed
-      panel.style.overflow = 'hidden';
-      panel.style.maxHeight = '0px';
-      panel.style.transition = 'max-height 260ms ease';
-    });
-
-    // Also handle h3 elements that are direct children of a section (not wrapped in article)
-    const sections = qsa('.content-stack main > section');
-    sections.forEach(section => {
-      let el = section.firstElementChild;
-      while(el){
-        if (el.tagName === 'H3' && !el.classList.contains('accordion-toggle')){
-          const header = el;
-          const panel = document.createElement('div');
-          panel.className = 'accordion-panel';
-
-          // move following siblings into panel until next H3 or end of section
-          let nxt = header.nextElementSibling;
-          while(nxt && nxt.tagName !== 'H3'){
-            const toMove = nxt;
-            nxt = toMove.nextElementSibling;
-            panel.appendChild(toMove);
-          }
-
-          header.insertAdjacentElement('afterend', panel);
-
-          // initialize the header as accordion
-          header.classList.add('accordion-toggle');
-          header.setAttribute('role','button');
-          header.setAttribute('tabindex','0');
-          header.setAttribute('aria-expanded','false');
-          panel.setAttribute('aria-hidden','true');
-
-          function toggleAccordion(open){
-            const isOpen = header.getAttribute('aria-expanded') === 'true';
-            const shouldOpen = typeof open === 'boolean' ? open : !isOpen;
-            header.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-            panel.setAttribute('aria-hidden', shouldOpen ? 'false' : 'true');
-            if (shouldOpen){
-              panel.style.maxHeight = panel.scrollHeight + 'px';
-            } else {
-              panel.style.maxHeight = '0px';
-            }
-          }
-
-          header.addEventListener('click', ()=> toggleAccordion());
-          header.addEventListener('keydown', (e)=>{ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleAccordion(); } });
-
-          panel.style.overflow = 'hidden';
-          panel.style.maxHeight = '0px';
-          panel.style.transition = 'max-height 260ms ease';
-
-          // continue iteration after the newly inserted panel
-          el = panel.nextElementSibling;
-          continue;
-        }
-        el = el.nextElementSibling;
-      }
     });
   }
 
-  // Highlight behavior for mouse and keyboard interactions
-  function setupHighlighting(){
-    const navLinks = qsa('.section-nav a');
-    const toggles = qsa('.accordion-toggle');
-
-    function addHoverHandlers(el){
-      el.addEventListener('mouseenter', ()=> el.classList.add('highlight'));
-      el.addEventListener('mouseleave', ()=> el.classList.remove('highlight'));
-      el.addEventListener('focus', ()=> el.classList.add('highlight'));
-      el.addEventListener('blur', ()=> el.classList.remove('highlight'));
-    }
-
-    navLinks.forEach(addHoverHandlers);
-    toggles.forEach(addHoverHandlers);
-  }
-
-  // On DOM ready
   document.addEventListener('DOMContentLoaded', () => {
-    // if Chart is not loaded yet, delay init until script loaded
-    if (typeof Chart === 'undefined'){
-      // wait until Chart.js loads (it should be loaded via CDN before this file)
-      const check = setInterval(()=>{
-        if (typeof Chart !== 'undefined'){
-          clearInterval(check);
-          setupAccordions();
-          setupHighlighting();
-          setupNav();
-        }
-      }, 80);
-      // fallback timeout
-      setTimeout(()=>{ if (!chartsInited){ setupAccordions(); setupHighlighting(); setupNav(); } }, 2000);
-    } else {
-      setupAccordions();
-      setupHighlighting();
-      setupNav();
-    }
-  });
+    setupAccordions();
+    setupNav();
+  }, { once: true });
 
 })();

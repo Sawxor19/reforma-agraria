@@ -1,11 +1,11 @@
 {
   "name": "Reforma Agrária – Aplicação Interativa",
   "short_name": "Reforma Agrária",
-  "description": "Conteúdo completo, dados históricos e projeções sobre a Reforma Agrária no Brasil.",
+  "description": "Análise histórica do uso da terra e propostas de reforma agrária no Brasil.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#030610",
-  "theme_color": "#030610",
+  "background_color": "#f7f4ed",
+  "theme_color": "#f7f4ed",
   "icons": [
     {
       "src": "favicon.svg",

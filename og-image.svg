@@ -22,7 +22,7 @@
     MapBiomas · Conflitos no campo · Plano prático de ação
   </text>
   <rect x="120" y="430" width="320" height="4" rx="2" fill="url(#accent)" />
-  <text x="120" y="500" font-family="'Inter', 'Segoe UI', sans-serif" font-size="24" fill="#b7c2d6">
-    Conteúdo interativo com gráficos, linha do tempo e projeções.
+  <text x="120" y="464" font-family="'Inter', 'Segoe UI', sans-serif" font-size="24" fill="#b7c2d6">
+    Séries de uso da terra entre 1985 e 2024.
   </text>
 </svg>

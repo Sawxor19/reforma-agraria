@@ -4,118 +4,145 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reforma Agrária no Brasil</title>
-    <meta name="description" content="Conteúdo completo, dados históricos e projeções que mostram por que a Reforma Agrária é decisiva para o futuro social, econômico e ambiental do Brasil.">
+    <meta name="description" content="Análise histórica do uso da terra, dados sobre conflitos no campo e propostas de reforma agrária no Brasil.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Reforma Agrária – Aplicação Interativa">
-    <meta property="og:description" content="Dados, análises e projeções para entender a urgência da Reforma Agrária no Brasil.">
-    <meta property="og:image" content="https://www.reforma-agraria.com.br/og-image.png">
-    <meta property="og:url" content="https://www.reforma-agraria.com.br/">
+    <meta property="og:description" content="Análise histórica do uso da terra e propostas de reforma agrária no Brasil.">
+    <meta property="og:image" content="https://reformaagraria.eco.br/og-image.png">
+    <meta property="og:url" content="https://reformaagraria.eco.br/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Reforma Agrária – Aplicação Interativa">
-    <meta name="twitter:description" content="Dados, análises e projeções para entender a urgência da Reforma Agrária no Brasil.">
-    <meta name="twitter:image" content="https://www.reforma-agraria.com.br/og-image.png">
-    <link rel="canonical" href="https://www.reforma-agraria.com.br/">
-    <meta name="theme-color" content="#030610">
+    <meta name="twitter:description" content="Análise histórica do uso da terra e propostas de reforma agrária no Brasil.">
+    <meta name="twitter:image" content="https://reformaagraria.eco.br/og-image.png">
+    <link rel="canonical" href="https://reformaagraria.eco.br/">
+    <meta name="theme-color" content="#f7f4ed">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="favicon.svg">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <div class="page-shell">
-        <noscript class="no-js-warning">Este site usa recursos interativos. Com o JavaScript desativado, todas as abas são exibidas simultaneamente.</noscript>
         <header class="hero">
-            <h1>REFORMA AGRÁRIA - Uma visão humana.</h1>
-            <p class="hero-lead">Conteúdo completo, dados históricos e projeções que explicam por que redistribuir a terra é decisivo para o futuro social, econômico e ambiental do país.</p>  
+            <div class="hero-copy">
+                <p class="hero-context">Projeto de extensão · UNISANTA</p>
+                <h1>Reforma agrária <span>no Brasil</span></h1>
+                <p class="hero-lead">Dados históricos sobre o uso da terra, conflitos no campo e propostas de reforma agrária.</p>
+                <div class="hero-actions">
+                    <a class="hero-primary" href="#projecoes">Ver dados históricos <span aria-hidden="true">→</span></a>
+                    <a class="hero-secondary" href="#plano-pratico">Ler a proposta</a>
+                </div>
+            </div>
         </header>
 
+        <noscript><p class="no-js-warning">Com o JavaScript desativado, os capítulos aparecem em sequência. <a href="#paradoxo">Consulte a tabela de uso da terra</a> para ver os dados históricos.</p></noscript>
         <div class="layout-split">
-            <nav class="section-nav">
-                <ul>
-                    <li><a href="#introducao">1. 📘 Introdução</a></li>
-                    <li><a href="#historia">2. 📜 História</a></li>
-                    <li><a href="#contra">3. 🚫 Argumentos Contrários</a></li>
-                    <li><a href="#projecoes">4. 📈 Projeções</a></li>
-                    <li><a href="#paradoxo">5. 🌍 Paradoxo do Uso da Terra</a></li>
-                    <li><a href="#conflitos">6. ⚔️ Conflitos no Campo</a></li>
-                    <li><a href="#desafio">7. 🧩 Desafios</a></li>
-                    <li><a href="#politicas">8. 🏛️ Políticas</a></li>
-                    <li><a href="#plano-pratico">9. 🧭 Plano Prático</a></li>
-                    <li><a href="#conclusao-final">10. ✅ Conclusão Final</a></li>
-                    <li><a href="#referencias">11. 📚 Referências</a></li>
-                    <li><a href="#comentarios">12. 💬 Deixe seu comentário!</a></li>
-                </ul>
-            </nav>
+            <aside class="chapter-sidebar">
+                <button class="chapter-toggle" type="button" aria-controls="indice" aria-expanded="false" hidden>
+                    <span>Capítulos</span>
+                    <span class="current-chapter"></span>
+                </button>
+                <nav id="indice" class="section-nav" aria-label="Capítulos do site">
+                    <p class="index-title">Capítulos</p>
+                    <p id="index-foundations" class="index-group">Fundamentos</p>
+                    <ul aria-labelledby="index-foundations">
+                        <li><a href="#introducao"><span>01</span><span>Introdução</span></a></li>
+                        <li><a href="#historia"><span>02</span><span>História da posse da terra</span></a></li>
+                        <li><a href="#contra"><span>03</span><span>Argumentos contrários</span></a></li>
+                    </ul>
+                    <p id="index-data" class="index-group">Dados e políticas</p>
+                    <ul aria-labelledby="index-data">
+                        <li><a href="#projecoes"><span>04</span><span>Análise histórica do uso da terra</span></a></li>
+                        <li><a href="#paradoxo"><span>05</span><span>Comparação do uso da terra</span></a></li>
+                        <li><a href="#conflitos"><span>06</span><span>Conflitos no campo</span></a></li>
+                        <li><a href="#desafio"><span>07</span><span>Função social e concentração fundiária</span></a></li>
+                        <li><a href="#politicas"><span>08</span><span>Políticas para o agronegócio</span></a></li>
+                    </ul>
+                    <p id="index-proposals" class="index-group">Propostas e evidências</p>
+                    <ul aria-labelledby="index-proposals">
+                        <li><a href="#plano-pratico"><span>09</span><span>Plano prático</span></a></li>
+                        <li><a href="#experiencias-internacionais"><span>10</span><span>Experiências internacionais</span></a></li>
+                        <li><a href="#resultados-assentamentos"><span>11</span><span>Resultados dos assentamentos</span></a></li>
+                        <li><a href="#viabilidade-economica"><span>12</span><span>Viabilidade econômica</span></a></li>
+                        <li><a href="#consumidor-urbano"><span>13</span><span>Impacto sobre o consumidor urbano</span></a></li>
+                        <li><a href="#limitacoes-riscos"><span>14</span><span>Limitações e riscos</span></a></li>
+                    </ul>
+                    <p id="index-closing" class="index-group">Encerramento</p>
+                    <ul aria-labelledby="index-closing">
+                        <li><a href="#conclusao-final"><span>15</span><span>Conclusão</span></a></li>
+                        <li><a href="#referencias"><span>16</span><span>Referências</span></a></li>
+                        <li><a href="#comentarios"><span>17</span><span>Comentários</span></a></li>
+                    </ul>
+                </nav>
+            </aside>
 
             <div class="content-stack">
-                <main>
+                <main id="conteudo" tabindex="-1">
         <section id="introducao">
-            <h2>1. INTRODUÇÃO: POR QUE FAZER REFORMA AGRÁRIA?</h2>
-            <p>Essa é a pergunta central e a mais importante! A necessidade de fazer a reforma agrária é sustentada por um conjunto de argumentos que se interligam nas dimensões social, econômica, política e ambiental.</p>
+            <h2>1. Por que fazer reforma agrária?</h2>
+            <p>O debate sobre reforma agrária envolve objetivos sociais, econômicos, políticos e ambientais. A avaliação dos resultados depende de indicadores adequados a cada objetivo.</p>
             
             <article>
                 <h3>1. 🤝 Razão Social: Combate à Desigualdade e à Pobreza</h3>
                 <p>O principal motor da reforma agrária é a busca por justiça social.</p>
                 <ul>
                     <li><strong>Distribuição de Renda e Riqueza:</strong> A terra é um bem essencial e sua posse é altamente concentrada no Brasil (herança histórica da Lei de Terras de 1850 e do sistema de capitanias hereditárias/latifúndio). A reforma agrária redistribui essa riqueza, dando acesso à terra a quem nela trabalha.</li>
-                    <li><strong>Melhoria das Condições de Vida:</strong> Ao transformar trabalhadores rurais sem-terra em proprietários ou assentados, a reforma proporciona um meio de vida digno, permitindo o acesso à moradia, alimentação e geração de renda própria.</li>
-                    <li><strong>Redução do Êxodo Rural:</strong> Oferecer oportunidades e condições de vida dignas no campo ajuda a fixar as pessoas em suas comunidades de origem, aliviando a sobrecarga de infraestrutura nas periferias das grandes cidades.</li>
+                    <li><strong>Condições de vida.</strong> Ampliar o acesso à terra pode favorecer a moradia e a geração de renda. Mudanças nessas condições podem ser avaliadas com dados das famílias ao longo do tempo.</li>
+                    <li><strong>Condições de Vida no Campo:</strong> O acesso à terra, à renda e a serviços pode ampliar as opções de quem deseja permanecer no meio rural.</li>
                 </ul>
             </article>
 
             <article>
-                <h3>2. 💹 Razão Econômica: Aumento da Produção Interna e Empregos</h3>
+                <h3>2. 💹 Razão Econômica: Produção Interna e Trabalho Rural</h3>
                 <p>A reforma agrária tem um forte argumento econômico ligado à eficiência e à segurança alimentar.</p>
                 <ul>
-                    <li><strong>Função Social da Propriedade (CF/88):</strong> A Constituição Federal de 1988 exige que a propriedade rural cumpra sua função social, sendo produtiva. Muitas grandes áreas (latifúndios) são improdutivas ou subutilizadas, enquanto milhões não têm onde plantar. A reforma transfere essa terra improdutiva para famílias que a farão produzir.</li>
-                    <li><strong>Segurança Alimentar:</strong> Historicamente, a agricultura familiar (o resultado da reforma agrária) é a principal responsável por produzir a maior parte dos alimentos básicos consumidos pela população brasileira (arroz, feijão, mandioca, hortaliças, etc.). O agronegócio foca, em grande parte, na produção de commodities para exportação (soja, milho, carne).</li>
-                    <li><strong>Geração de Empregos:</strong> O modelo de agricultura familiar é intensivo em mão de obra e gera muito mais empregos por hectare do que o agronegócio altamente mecanizado.</li>
+                    <li><strong>Função Social da Propriedade:</strong> A Constituição exige que a propriedade rural cumpra critérios de aproveitamento da terra, preservação ambiental, respeito às normas trabalhistas e bem-estar de quem possui e trabalha no imóvel.</li>
+                    <li><strong>Segurança Alimentar:</strong> A agricultura familiar contribui para a oferta de alimentos. Sua participação varia conforme o produto e o indicador utilizado.</li>
                 </ul>
+                <h4>Participação da agricultura familiar</h4>
+                <p>A agricultura familiar é uma categoria de produção rural definida por critérios como área, trabalho, renda e gestão familiar. A reforma agrária é uma política de acesso à terra que pode fortalecer a produção familiar nos assentamentos. O enquadramento como agricultor familiar independe da participação nessa política. <a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11326.htm">Lei nº 11.326/2006, arts. 2º e 3º</a></p>
+                <dl class="census-indicators">
+                    <div><dt>Estabelecimentos agropecuários</dt><dd>77%</dd></div>
+                    <div><dt>Pessoas ocupadas nos estabelecimentos</dt><dd>67%</dd></div>
+                    <div><dt>Área total dos estabelecimentos</dt><dd>23%</dd></div>
+                    <div><dt>Valor da produção agropecuária</dt><dd>23%</dd></div>
+                </dl>
+                <p class="chart-caption">Percentuais do Censo Agropecuário 2017. <a href="https://biblioteca.ibge.gov.br/visualizacao/periodicos/3096/agro_2017_resultados_definitivos.pdf#page=99">Resultados definitivos do IBGE</a> · <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8">Agência de Notícias do IBGE</a></p>
+                <p>A participação de 67% no pessoal ocupado mostra o peso da agricultura familiar no trabalho agropecuário. Comparar produtividade exige indicadores específicos por atividade.</p>
             </article>
 
             <article>
                 <h3>3. ♻️ Razão Ambiental: Uso Sustentável da Terra</h3>
                 <p>A reforma agrária pode ser uma ferramenta de sustentabilidade, especialmente quando aliada à agroecologia.</p>
                 <ul>
-                    <li><strong>Combate ao Uso Predatório:</strong> Assentamentos de reforma agrária que adotam práticas agroecológicas tendem a ser modelos de uso mais sustentável da terra, com menor dependência de agrotóxicos e fertilizantes químicos, em contraste com o modelo tradicional do latifúndio.</li>
-                    <li><strong>Proteção de Biomas:</strong> A demarcação e titulação das terras pode ajudar a controlar a grilagem e o desmatamento ilegal, pois os assentados, ao terem seu sustento ligado à terra, têm incentivos para a preservação de nascentes e áreas de reserva legal.</li>
+                    <li><strong>Práticas agroecológicas.</strong> O uso de insumos e a conservação do solo são indicadores para avaliar as práticas adotadas nos assentamentos.</li>
+                    <li><strong>Conservação.</strong> Avaliar como a regularização fundiária se relaciona com a conservação exige acompanhar a cobertura vegetal e considerar fatores como fiscalização e pressão pelo uso da terra.</li>
                 </ul>
             </article>
 
             <article>
-                <h3>4. 🏛️ Razão Política e Institucional: Desativação de Conflitos</h3>
-                <p>A ausência da reforma agrária é uma fonte constante de instabilidade e violência no campo.</p>
-                <ul>
-                    <li><strong>Fim da Violência no Campo:</strong> A disputa por terras é o cerne dos conflitos agrários que resultam em assassinatos e ameaças a trabalhadores, líderes rurais e indígenas. A regularização e distribuição de terras pelo Estado é o caminho para pacificar essas áreas.</li>
-                    <li><strong>Cidadania Plena:</strong> Acesso à terra para trabalhar e viver é visto como um direito fundamental. A reforma agrária é uma forma de garantir a plena cidadania e dignidade para a população rural marginalizada.</li>
-                </ul>
+                <h3>4. 🏛️ Razão Política e Institucional: Conflitos no Campo</h3>
+                <p>Os registros da CPT documentam conflitos por terra, por água e ligados ao trabalho no campo. Os efeitos da regularização e da redistribuição de terras sobre a violência podem ser investigados com dados locais de conflitos, fiscalização e acesso à terra.</p>
             </article>
-            <p><strong>Em Resumo:</strong> A reforma agrária é necessária para corrigir uma injustiça histórica de concentração de terras (dimensão social), otimizar o uso da terra para a produção de alimentos (dimensão econômica) e pacificar o campo ao dar acesso a um recurso fundamental para a vida e a economia (dimensão política).</p>
         </section>
 
         <section id="historia">
-            <h2>2. 📜 História da posse e distribuição das terras no Brasil</h2>
+            <h2>2. História da posse e distribuição das terras no Brasil</h2>
             
             <article>
-                <h3>1. 🏹 Período Pré-Colonial – A Visão Indígena da Terra</h3>
-                <p>Para os povos indígenas antes de 1500, a terra era um bem coletivo, sagrado e parte da vida comunitária — não havia propriedade privada nem “situação de rua”.</p>
-                <p>Antes da colonização portuguesa, a maioria dos povos indígenas do território brasileiro possuía uma relação espiritual e comunitária com a terra. Ela não era vista como mercadoria, mas como um ser vivo que sustentava a existência física e cultural das comunidades.</p>
-                <ul>
-                    <li><strong>Uso coletivo:</strong> A terra pertencia ao povo ou ao clã, com áreas de caça, pesca e plantio compartilhadas. Não existia cerca, posse individual ou compra e venda.</li>
-                    <li><strong>Território como sagrado:</strong> O espaço era o lugar dos ancestrais e dos espíritos protetores; destruir a floresta era visto como destruir a própria ordem do mundo.</li>
-                    <li><strong>Organização comunitária:</strong> A aldeia — maloca ou casa coletiva — era a unidade social. Qualquer pessoa em dificuldade era acolhida pelo grupo.</li>
-                    <li><strong>Mobilidade territorial:</strong> Muitos povos praticavam agricultura itinerante, mudando aldeias periodicamente sem romper com seu território ancestral.</li>
-                    <li><strong>Por que não existia “situação de rua”?</strong> A ideia de moradores de rua não fazia sentido em sociedades onde não havia propriedade privada, e todos tinham acesso garantido aos meios de vida e proteção comunitária. Esse fenômeno surge após a colonização, com expulsões, rompimento de laços tradicionais e violência constante.</li>
-                </ul>
+                <h3>1. 🏹 Período Pré-Colonial – Povos Indígenas e Território</h3>
+                <p>Antes da colonização portuguesa, os povos indígenas apresentavam diferentes formas de organização social e territorial. Em muitas dessas sociedades, o acesso à terra era organizado coletivamente, segundo costumes próprios, distintos do modelo europeu de propriedade privada e comercialização da terra.</p>
+                <p>O uso coletivo podia coexistir com formas de uso familiar. Na ocupação guarani estudada em São Paulo, por exemplo, as famílias cultivavam roças próprias em áreas preparadas coletivamente. <a href="https://www.scielo.br/j/ha/a/fqV8gvvDJ8wrnCHVYjBBPfx/">Um olhar etnoarqueológico para a ocupação guarani no estado de São Paulo</a></p>
             </article>
 
             <article>
                 <h3>2. 👑 Período Colonial – A Institucionalização do Latifúndio (Século XVI ao XIX)</h3>
                 <p>A Coroa Portuguesa implantou o sistema de sesmarias e consolidou os latifúndios, expulsando povos indígenas e concentrando a terra nas mãos de poucos.</p>
-                <p>A partir de 1534, a chegada da Coroa Portuguesa impôs um sistema baseado na propriedade privada da terra e na produção voltada para exportação, rompendo com a cosmovisão indígena.</p>
+                <p>A partir de 1534, a Coroa Portuguesa organizou as capitanias hereditárias, e a ocupação colonial avançou sobre territórios de diversos povos indígenas.</p>
                 <p>O principal sistema de distribuição de terras foi o das Sesmarias, introduzido com as Capitanias Hereditárias em 1534.</p>
                 <ul>
                     <li><strong>A terra como mercadoria e poder:</strong> Grandes faixas de terra eram entregues a uma elite de colonos com capital para investir. O latifúndio se tornou símbolo de poder político e instrumento de riqueza.</li>
@@ -127,14 +154,8 @@
 
             <article>
                 <h3>3. 📜 A Lei de Terras de 1850 – O Ponto de Virada</h3>
-                <p>A Lei 601 proibiu a posse baseada em uso e instituiu a compra como única forma de acesso à terra, excluindo pobres, imigrantes e futuros libertos.</p>
-                <p>Após o fim das sesmarias em 1822, o Império criou a Lei 601 de 1850, marco jurídico que blindou o latifúndio e a concentração fundiária.</p>
-                <ul>
-                    <li><strong>Compra obrigatória:</strong> A lei determinou que somente a compra poderia gerar direito à terra.</li>
-                    <li><strong>Efeito excludente:</strong> Pessoas pobres, imigrantes e libertos ficaram impedidos de acessar terras, forçando-os a permanecer como mão de obra barata.</li>
-                    <li><strong>Consolidação da desigualdade:</strong> A lei transformou a terra definitivamente em mercadoria, criando as bases da pobreza rural moderna.</li>
-                </ul>
-                <p>A desigualdade fundiária brasileira se solidifica juridicamente neste momento.</p>
+                <p>A Lei nº 601 de 1850 estabeleceu a compra como regra para adquirir terras devolutas do Império, com exceção para concessões gratuitas em uma faixa de fronteira. A lei também previu revalidar determinadas sesmarias e legitimar posses anteriores que atendessem a condições como cultivo e morada habitual. <a href="https://legis.senado.leg.br/norma/542128/publicacao/15770545">Lei de Terras, arts. 1º, 4º e 5º</a></p>
+                <p>A lei admitia a compra por estrangeiros. Na prática, o custo da compra e as exigências de regularização criaram barreiras para quem tinha poucos recursos, entre eles lavradores pobres, imigrantes sem capital e pessoas libertas. <a href="https://legis.senado.leg.br/norma/542128/publicacao/15770545">Lei de Terras, art. 17</a> · <a href="https://www.scielo.br/j/ccrh/a/fvpY6tWSVqx5FcHNL4Dcxft/">Estudo sobre a Lei de Terras e o acesso à propriedade</a></p>
             </article>
 
             <article>
@@ -143,7 +164,7 @@
                 <p>O modelo fundiário histórico moldou o atual sistema político brasileiro.</p>
                 <ul>
                     <li><strong>Bancada ruralista:</strong> Grandes proprietários de terra formam uma das frentes parlamentares mais poderosas do país, resistindo à desapropriação de terras improdutivas.</li>
-                    <li><strong>Função Social da Terra:</strong> A Constituição de 1988 exige produtividade e uso social, mas muitas propriedades seguem improdutivas ou usadas para especulação.</li>
+                    <li><strong>Função Social da Terra:</strong> A Constituição de 1988 estabelece requisitos econômicos, ambientais e sociais para o uso da propriedade rural.</li>
                     <li><strong>Herança colonial:</strong> O poder político vinculado ao latifúndio limita mudanças estruturais desde o século XIX.</li>
                 </ul>
                 <p>A estrutura de poder criada há mais de 400 anos permanece central na política agrária atual.</p>
@@ -153,46 +174,46 @@
                 <h3>5. 🌿 Por que a Reforma Agrária é Essencial?</h3>
                 <p>A Reforma Agrária busca corrigir injustiças históricas, fortalecer a agricultura familiar e reduzir conflitos agrários.</p>
                 <ul>
-                    <li><strong>Justiça social:</strong> Corrige a exclusão iniciada com a Lei de 1850, garantindo terra para quem nela trabalha.</li>
-                    <li><strong>Segurança alimentar:</strong> Valoriza a agricultura familiar, responsável por grande parte dos alimentos consumidos no país.</li>
-                    <li><strong>Pacificação do campo:</strong> Reduz conflitos agrários que remontam ao período colonial.</li>
+                    <li><strong>Justiça social:</strong> Busca ampliar o acesso à terra diante de desigualdades históricas, reforçadas pela Lei de Terras de 1850.</li>
+                    <li><strong>Segurança alimentar:</strong> Pode apoiar a produção diversificada de alimentos nos assentamentos.</li>
+                    <li><strong>Mediação de conflitos.</strong> A política de acesso à terra pode compor estratégias de prevenção e resolução de conflitos agrários.</li>
                 </ul>
                 <p>A Reforma Agrária democratiza o acesso à terra e enfrenta uma estrutura de desigualdade com mais de 500 anos.</p>
             </article>
         </section>
 
         <section id="contra">
-            <h2>3. ❌ Por que alguns são contra a Reforma Agrária</h2>
+            <h2>3. Por que alguns são contra a reforma agrária</h2>
             <p>A reforma agrária enfrenta resistência de grandes proprietários, agronegócio e economistas liberais. Aqui estão os pontos que eles usam e o contexto:</p>
             
             <article>
                 <h3>💸 1. “Gera custos altos para o Estado”</h3>
                 <p><strong>Críticos:</strong> Indenizar terras e estruturar assentamentos custa muito dinheiro público.</p>
-                <p><strong>🟢 Resposta:</strong> O investimento gera retorno econômico em poucos anos, por meio da produção local e redução do êxodo rural.</p>
+                <p><strong>🟢 Resposta:</strong> A avaliação econômica depende de cada projeto. É preciso comparar os custos de obtenção da terra, infraestrutura e assistência técnica com a produção e a renda geradas ao longo do tempo.</p>
             </article>
 
             <article>
                 <h3>🚜 2. “Agronegócio é eficiente e competitivo”</h3>
                 <p><strong>Críticos:</strong> Dividir terras diminuiria a produtividade e enfraqueceria as exportações.</p>
-                <p><strong>🟢 Resposta:</strong> O agronegócio é eficiente para exportar commodities, mas não resolve a fome interna.</p>
+                <p><strong>🟢 Resposta.</strong> É preciso medir produtividade por atividade e definir indicadores próprios para avaliar a segurança alimentar, como o acesso das famílias à alimentação.</p>
             </article>
 
             <article>
                 <h3>🚧 3. “Muitos assentamentos não deram certo”</h3>
                 <p><strong>Críticos:</strong> Apontam a existência de assentamentos mal estruturados, com falta de assistência técnica, abandono e baixa produção — usados como prova de que a reforma “não funciona”.</p>
-                <p><strong>🟢 Por outro lado:</strong> Esses casos geralmente falham por falta de apoio e políticas públicas. Onde há crédito, capacitação e infraestrutura, os assentamentos produzem e prosperam.</p>
+                <p><strong>🟢 Resposta.</strong> Para investigar as diferenças de desempenho entre assentamentos, é preciso considerar as condições iniciais, o acesso a crédito, a assistência técnica, a infraestrutura e a comercialização.</p>
             </article>
 
             <article>
                 <h3>⚖️ 4. “Propriedade privada deve ser inviolável”</h3>
                 <p><strong>Críticos:</strong> Fere o direito à propriedade privada.</p>
-                <p><strong>🟢 Resposta:</strong> A Constituição diz que a terra deve cumprir sua função social. Terras improdutivas podem ser desapropriadas com indenização.</p>
+                <p><strong>🟢 Resposta:</strong> A Constituição autoriza a União a desapropriar, por interesse social e mediante indenização prévia e justa, o imóvel rural que descumpra sua função social, observadas as proteções do art. 185. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art184">Constituição Federal, arts. 184 e 185</a></p>
             </article>
 
             <article>
                 <h3>🏙️ 5. “O problema da fome é urbano, não rural”</h3>
                 <p>Alguns dizem que a pobreza está nas cidades, e que reformar o campo não resolveria os problemas sociais.</p>
-                <p><strong>🟢 Por outro lado:</strong> o campo e a cidade estão interligados. Sem acesso à terra, as famílias migram para as periferias urbanas, aumentando o desemprego e a miséria. Reformar o campo melhora a vida também nas cidades.</p>
+                <p><strong>🟢 Resposta:</strong> O acesso à terra pode influenciar a decisão de permanecer no campo. Investigar os efeitos sobre as cidades exige considerar os fluxos migratórios e as condições de emprego e moradia.</p>
             </article>
 
             <article>
@@ -202,222 +223,271 @@
         </section>
 
         <section id="projecoes">
-            <h2>4. 📈 Projeções de uso da terra em um cenário de Reforma Agrária</h2>
+            <h2>4. Análise histórica do uso da terra</h2>
+            <p>Os gráficos descrevem quanto mudou a área de três culturas e da urbanização no Brasil entre 1985 e 2024.</p>
             
             <article>
-                <h3>1. 🌐 O Avanço do Agronegócio e o Conflito Pela Terra</h3>
-                <p>A série histórica de Uso Agrícola (1985 a 2024) revela uma expansão impressionante das lavouras no Brasil, especialmente aquelas destinadas à exportação (commodities).</p>
+                <h3>1. 🌐 Expansão da Área Agrícola</h3>
+                <p>A série histórica de uso agrícola no Brasil registra uma forte expansão da área de soja entre 1985 e 2024.</p>
                 <ul>
-                    <li>Em 1985, a área total dedicada à Soja (4,488 milhões de hectares) era apenas uma fração da área total de lavouras temporárias e perenes.</li>
-                    <li>Em 2024 (considerando o último dado disponível na série), a área de soja (45,559 milhões de hectares) cresceu cerca de 915% e se tornou, sozinha, o maior elemento do uso agrícola no país.</li>
+                    <li>Em 1985, a soja ocupava 4.488.282 hectares.</li>
+                    <li>Em 2024, a área de soja alcançou 40.727.092 hectares, um crescimento acumulado de 807,4%.</li>
                 </ul>
-                <p>Somando-se as áreas de Cana (principalmente para biocombustíveis), Soja e Citros (produção industrial), percebe-se que vastíssimas extensões do território brasileiro são utilizadas para modelos de monocultura e latifúndio. Essa expansão representa um desafio direto à Reforma Agrária: o avanço do Agronegócio torna a terra mais cara, mais valorizada economicamente e, consequentemente, mais difícil de ser desapropriada. O latifúndio, ao se tornar "produtivo" (sob a ótica da exportação), cumpre o aspecto econômico da Função Social da Propriedade (Art. 186 da CF/88), mas falha ao negligenciar os aspectos sociais e ambientais, sufocando o espaço para a agricultura familiar.</p>
+                <p>Para avaliar como essa expansão pode afetar o acesso à terra e a reforma agrária, é preciso analisar também a distribuição das propriedades rurais e os preços da terra.</p>
             </article>
 
             <article>
-                <h3>2. 🏙️ A Pressão Urbana e o Êxodo Rural</h3>
-                <p>O crescimento da Área Urbanizada atesta o resultado da desigualdade no campo e a pressão por moradia nas cidades.</p>
+                <h3>2. 🏙️ Expansão da Área Urbanizada</h3>
                 <ul>
-                    <li>Em 1985, a área urbana era de 1,8 milhão de hectares.</li>
-                    <li>Em 2024, essa área alcançou 4,69 milhões de hectares, um crescimento de aproximadamente 160% no período.</li>
+                    <li>Em 1985, a área urbanizada era de 1.801.025 hectares.</li>
+                    <li>Em 2024, essa área alcançou 4.547.842 hectares, um crescimento acumulado de 152,5%.</li>
                 </ul>
-                <p>Esse dado, embora pareça desconexo, tem implicações diretas na Reforma Agrária:</p>
-                <ol>
-                    <li><strong>Rejeição do Campo:</strong> O crescimento urbano é um reflexo do êxodo rural, onde as pessoas (muitas sem acesso à terra, como os trabalhadores rurais desempregados pela mecanização do agronegócio) são forçadas a migrar para as cidades em busca de oportunidades e melhores serviços, muitas vezes acabando em condições de vida precárias ou situação de rua.</li>
-                    <li><strong>A Contradição da Terra:</strong> Enquanto milhões de hectares são destinados a commodities de exportação (com a soja liderando o ranking), milhões de brasileiros são empurrados para a marginalização urbana, sem acesso à moradia digna ou a um pedaço de terra para produzir o próprio sustento.</li>
-                </ol>
+                <p>A série mostra quanto cresceu a área urbanizada. Para avaliar se o êxodo rural ou a desigualdade no campo contribuíram para esse crescimento, são necessários dados sobre migração, renda rural e acesso à terra. <a href="https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2026/03/Urban-Areas-ATBD-Collection-10-rev.-Modulo.docx.pdf#page=3">MapBiomas, metodologia de mapeamento</a></p>
             </article>
 
             <article>
-                <h3>3. 🎯 A Importância da Reforma Agrária para o Equilíbrio Nacional</h3>
-                <p>Os dados do MapBiomas ilustram a contradição central do uso da terra no Brasil: "O país é uma potência agrícola global, mas não conseguiu resolver o problema da fome e da desigualdade agrária."</p>
-                <p>A Reforma Agrária, nesse contexto, não é apenas um instrumento de justiça social para dar terra a quem não tem. Ela é uma política essencial para:</p>
-                <ul>
-                    <li><strong>Diversificação e Segurança Alimentar:</strong> Inverter a lógica da monocultura ao criar assentamentos focados na produção de alimentos básicos e na agroecologia.</li>
-                    <li><strong>Fixação do Homem no Campo:</strong> Oferecer condições para que a população rural permaneça em seu meio, reduzindo a pressão desordenada sobre as cidades.</li>
-                    <li><strong>Cumprimento da Lei:</strong> Garantir que o princípio constitucional da Função Social da Propriedade seja aplicado de forma plena (econômica, social e ambientalmente), equilibrando o poder do agronegócio com o direito à terra dos trabalhadores rurais.</li>
-                </ul>
+                <h3>3. 🔍 Correlação e Causalidade</h3>
+                <p>Os gráficos mostram quando e quanto cada área mudou. Mesmo que se observe uma correlação, duas séries podem crescer no mesmo período por motivos independentes ou por fatores em comum. Identificar uma relação de causa e efeito exige estabelecer a ordem dos eventos e avaliar outras explicações para a mudança.</p>
+                <p>Uma variação em hectares mede extensão territorial. Para investigar migração, concentração fundiária ou segurança alimentar, o estudo precisa de medidas próprias desses fenômenos e de recortes territoriais compatíveis.</p>
             </article>
 
-            <div class="chart-lab" aria-describedby="urban-chart-description">
-                <div class="chart-card">
+            <div class="chart-lab">
+                <p id="chart-status" class="chart-caption" role="status"></p>
+                <div class="chart-card" hidden>
                     <div class="chart-meta">
                         <p class="chart-title">Série histórica da urbanização brasileira (1985-2024)</p>
-                        <p class="chart-caption">Fonte: MapBiomas • Área urbanizada total (hectares)</p>
+                        <p class="chart-caption">Área urbanizada em milhões de hectares. Fonte atribuída ao MapBiomas.</p>
                     </div>
-                    <canvas id="urbanGrowthChart" aria-label="Linha mostrando o crescimento da área urbanizada no Brasil de 1985 a 2024"></canvas>
+                    <div class="chart-frame">
+                        <canvas id="urbanGrowthChart" role="img" aria-label="Linha mostrando o crescimento da área urbanizada no Brasil de 1985 a 2024"></canvas>
+                    </div>
                 </div>
-                <div class="chart-card">
+                <div class="chart-card" hidden>
                     <div class="chart-meta">
                         <p class="chart-title">Evolução do uso agrícola por culturas (1985-2024)</p>
-                        <p class="chart-caption">Fonte: MapBiomas • Principais lavouras em hectares</p>
+                        <p class="chart-caption">Área por cultura em milhões de hectares. Fonte atribuída ao MapBiomas.</p>
                     </div>
-                    <canvas id="agricultureChart" aria-label="Múltiplas linhas comparando culturas agrícolas brasileiras"></canvas>
+                    <div class="chart-frame">
+                        <canvas id="agricultureChart" role="img" aria-label="Linhas comparando as áreas de soja, arroz e cana-de-açúcar no Brasil"></canvas>
+                    </div>
                 </div>
-                <p id="urban-chart-description" class="chart-description">Interpretação: enquanto a área urbana salta de 1,8 para 4,7 milhões de hectares entre 1985 e 2024 (≈+160%), a fronteira agrícola das principais commodities avança muito mais rápido — a soja sozinha sobe de 4,5 para 40,7 milhões de hectares (≈+800%). Ou seja, apesar do espraiamento das cidades, é o agronegócio que mais consome território, pressionando a reforma agrária e o acesso à terra para a agricultura familiar.</p>
+                <p class="chart-description">Entre 1985 e 2024, a área de soja cresceu 807,4% e a área urbanizada cresceu 152,5%. Lacunas nos gráficos indicam observações ausentes ou inválidas. <a href="#paradoxo">Ver a tabela comparativa</a></p>
             </div>
+
+            <article>
+                <h3>4. 📋 Proposta de Pesquisa Municipal</h3>
+                <p>Como a expansão da soja, a concentração da área e a mecanização se associam à migração, à renda e ao risco de insegurança alimentar? Que mudanças podem ser observadas nos municípios que receberam assentamentos? Estas perguntas orientam uma análise futura.</p>
+                <h4>Indicadores e fontes</h4>
+                <ul>
+                    <li><strong>Área de soja.</strong> Área plantada anual por município, na Produção Agrícola Municipal. <a href="https://sidra.ibge.gov.br/tabela/1612">IBGE, tabela 1612</a></li>
+                    <li><strong>Concentração fundiária.</strong> Percentual da área dos estabelecimentos do município na faixa de 1.000 hectares ou mais, no Censo Agropecuário de 2017. <a href="https://sidra.ibge.gov.br/tabela/6772">IBGE, tabela 6772</a></li>
+                    <li><strong>Mecanização agrícola.</strong> Tratores por 100 estabelecimentos agropecuários, em 2017. <a href="https://sidra.ibge.gov.br/tabela/6874">IBGE, tabela 6874</a></li>
+                    <li><strong>Migração e população urbana.</strong> Usar o município de residência anterior para estudar deslocamentos entre municípios. Para identificar fluxos do campo para a cidade, é necessário conhecer a situação rural ou urbana na origem e no destino. A proporção de residentes urbanos é um indicador separado. <a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=43821">IBGE, Censo Demográfico 2022, migração</a> · <a href="https://sidra.ibge.gov.br/tabela/9923">IBGE, população por situação do domicílio</a></li>
+                    <li><strong>Renda.</strong> Rendimento domiciliar mensal mediano por pessoa, no Censo Demográfico de 2022. Em comparações no tempo, alinhar as definições e corrigir os valores pela inflação. <a href="https://sidra.ibge.gov.br/tabela/10295">IBGE, tabela 10295</a></li>
+                    <li><strong>Insegurança alimentar.</strong> Usar o CadINSAN para descrever o risco estimado de insegurança alimentar grave entre as famílias com cadastro atualizado no Cadastro Único. Como a renda entra no cálculo do indicador, uma associação com renda pode refletir a própria construção da estimativa. Para estimar a prevalência na população, usar a Escala Brasileira de Insegurança Alimentar nos recortes geográficos publicados pela PNAD Contínua. <a href="https://www.gov.br/mds/pt-br/Sisan/monitoramento-da-san/cadinsan">MDS, metodologia do CadINSAN</a> · <a href="https://biblioteca.ibge.gov.br/visualizacao/livros/liv102212_informativo.pdf">IBGE, Segurança alimentar 2024</a></li>
+                    <li><strong>Assentamentos.</strong> Contar projetos por ano e município, distinguindo criação de reconhecimento e registrando a regra para projetos que abrangem mais de um município. <a href="https://www.gov.br/incra/pt-br/assuntos/reforma-agraria/assentamentos-relacao-de-projetos">Incra, relação de projetos e dicionário</a></li>
+                </ul>
+                <h4>Estratégia de análise</h4>
+                <ol>
+                    <li>Vincular as fontes pelo código do município do IBGE. Conferir anos de referência, harmonizar os limites municipais e documentar a cobertura e os dados ausentes. <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774--malhas.html">IBGE, malhas municipais</a></li>
+                    <li>Definir os desfechos e as hipóteses antes da análise. Estimar associações entre municípios comparáveis, considerando condições iniciais como renda, estrutura produtiva e urbanização. Reportar a magnitude das associações e sua incerteza. Investigar trajetórias de famílias exige dados domiciliares ou individuais.</li>
+                    <li>Com observações comparáveis em vários anos, avaliar a criação de assentamentos por diferenças em diferenças. Comparar a evolução dos desfechos antes e depois entre municípios que receberam projetos e aqueles que ainda não os receberam. A interpretação causal depende de os grupos terem tendências semelhantes na ausência dos assentamentos. Examinar as tendências anteriores e como os municípios foram selecionados para avaliar essa hipótese.</li>
+                </ol>
+            </article>
         </section>
 
 
         <section id="paradoxo">
-            <h2>5. 📈 O Paradoxo do Uso da Terra no Brasil: Agronegócio vs. Reforma Agrária (1985–2024)</h2>
-            <p>A análise da série histórica de uso agrícola do solo brasileiro entre 1985 e 2024, proveniente do MapBiomas, demonstra a institucionalização de um modelo agrário que prioriza a exportação em detrimento da segurança alimentar e da justiça social, acentuando a necessidade da Reforma Agrária.</p>
+            <h2>5. Comparação do uso da terra no Brasil (1985–2024)</h2>
+            <div class="data-table" tabindex="0" role="region" aria-labelledby="land-use-caption">
+                <table aria-describedby="land-use-source">
+                    <caption id="land-use-caption">Evolução do uso do solo no Brasil (1985–2024)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Indicador</th>
+                            <th scope="col">1985 (ha)</th>
+                            <th scope="col">2024 (ha)</th>
+                            <th scope="col">Crescimento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Soja</th>
+                            <td>4.488.282</td>
+                            <td>40.727.092</td>
+                            <td>+807,4%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Cana-de-açúcar</th>
+                            <td>2.153.481</td>
+                            <td>10.080.443</td>
+                            <td>+368,1%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Arroz</th>
+                            <td>385.027</td>
+                            <td>1.126.170</td>
+                            <td>+192,5%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Área urbanizada</th>
+                            <td>1.801.025</td>
+                            <td>4.547.842</td>
+                            <td>+152,5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="land-use-source" class="chart-caption">Crescimento acumulado calculado em relação à área de 1985. Dados dos CSVs do projeto, atribuídos ao MapBiomas. <a href="data/agriculture.csv">Agricultura (CSV)</a> · <a href="data/urban.csv">Urbanização (CSV)</a></p>
 
             <article>
-                <h3>1. 🌾 A Soja e a Consolidação do Latifúndio Exportador</h3>
-                <p>Os dados confirmam que a lavoura de Soja é o principal motor da expansão do agronegócio e da concentração fundiária no período analisado.</p>
-                <ul>
-                    <li>Em 1985, a área ocupada pela Soja totalizava 4,488 milhões de hectares.</li>
-                    <li>Em 2024, essa área cresceu dramaticamente, atingindo 40,727 milhões de hectares, um aumento de mais de 900%.</li>
-                </ul>
-                <p>Essa expansão massiva reforça a tese de que o Estado brasileiro, desde a promulgação da Constituição de 1988, tem priorizado o modelo de latifúndio monocultor voltado para commodities, dificultando a aplicação plena da Reforma Agrária. Cada hectare absorvido por esta expansão torna a terra mais cara e mais valorizada politicamente, reduzindo o estoque de terras consideradas "improdutivas" (legalmente passíveis de desapropriação) e intensificando os conflitos no campo.</p>
+                <h3>1. 🌾 A Soja e a Concentração Fundiária</h3>
+                <p>A área de soja cresceu 807,4% entre 1985 e 2024. Investigar se essa expansão contribuiu para a concentração fundiária exige dados sobre a distribuição da propriedade rural ao longo do período.</p>
             </article>
 
             <article>
-                <h3>2. 🍚 A Luta Pela Sobrevivência (Arroz vs. Soja)</h3>
-                <p>A contradição do modelo produtivo fica evidente ao comparar o crescimento da soja com a lavoura de Arroz, um alimento básico para a população brasileira e central na agricultura familiar (e, portanto, crucial para os assentamentos de reforma agrária).</p>
-                <ul>
-                    <li>Em 1985, a área destinada ao Arroz era de 385,027 mil hectares.</li>
-                    <li>Em 2024, essa área chegou a 1,126,170 mil hectares.</li>
-                </ul>
-                <p>Enquanto a Soja cresceu mais de 900% em área, o Arroz cresceu cerca de 192%. Esta disparidade ilustra o estrangulamento da produção de subsistência: o solo é direcionado, por incentivo de mercado e político, para o lucro da exportação e não para a Segurança Alimentar da população interna. A Reforma Agrária, ao fomentar a agricultura familiar e a produção diversificada nos assentamentos, é o instrumento direto para reverter essa prioridade e garantir alimentos básicos para o país.</p>
+                <h3>2. 🍚 Expansão da Área de Arroz e de Soja</h3>
+                <p>A área de arroz cresceu 192,5% no período, ante 807,4% para a soja. Para avaliar se a expansão da soja afetou a fome, é preciso analisar também a produção de alimentos, seus preços e o acesso das famílias à alimentação.</p>
+                <p>No debate sobre reforma agrária, a diversificação da produção nos assentamentos é uma forma de fomentar o cultivo de alimentos básicos.</p>
             </article>
         </section>
 
         <section id="conflitos">
-            <h2>6. ⚔️ Resumo dos Conflitos no Campo (Relatório 2024 / Dados 2023)</h2>
-            <p>O ano de 2023 foi marcado pela intensificação da violência contra a vida no campo, apesar de uma ligeira redução no número total de ocorrências de conflitos. O relatório enfatiza o avanço do agronegócio, a grilagem e a violência direcionada a lideranças de movimentos sociais.</p>
-            
+            <h2>6. Conflitos no campo no Brasil em 2025</h2>
+            <p>A CPT registrou 1.593 ocorrências de conflitos no campo em 2025, uma queda de 27,8% em relação a 2024. O número de assassinatos em conflitos no campo passou de 13 para 26 no mesmo período.</p>
+            <div class="data-table" tabindex="0" role="region" aria-labelledby="conflict-caption">
+                <table aria-describedby="conflict-source">
+                    <caption id="conflict-caption">Registros da CPT em 2024 e 2025</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Indicador</th>
+                            <th scope="col">2024</th>
+                            <th scope="col">2025</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Total de conflitos</th><td>2.207</td><td>1.593</td></tr>
+                        <tr><th scope="row">Conflitos por terra</th><td>1.787</td><td>1.286</td></tr>
+                        <tr><th scope="row">Conflitos pela água</th><td>269</td><td>148</td></tr>
+                        <tr><th scope="row">Conflitos trabalhistas</th><td>151</td><td>159</td></tr>
+                        <tr><th scope="row">Assassinatos</th><td>13</td><td>26</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="conflict-source" class="chart-caption">Dados de ambos os anos publicados pelo CEDOC Dom Tomás Balduino – CPT. <a href="https://cptnacional.org.br/wp-content/uploads/2026/06/ConflitonoCampoBrasil25_web.pdf#page=28">Conflitos no Campo Brasil 2025, Tabela 1</a>.</p>
+
             <article>
-                <h3>1. 🚨 Violência Contra a Pessoa e Vítimas</h3>
-                <p>Apesar de uma pequena diminuição no número total de conflitos (caindo de 2.018 em 2022 para 2.014 em 2023), a violência letal e direta contra as pessoas se manteve em patamares alarmantes e altamente concentrados.</p>
-                <ul>
-                    <li><strong>Assassinatos (4º Maior Número):</strong> Foram registrados 31 assassinatos em 2023, o quarto maior número nos últimos 10 anos. Este número é o mesmo registrado em 2022, mostrando a persistência da violência fatal.</li>
-                    <li><strong>Vítimas da Violência Contra a Pessoa:</strong> O número de vítimas em geral aumentou significativamente de 742 em 2022 para 801 em 2023, o maior número dos últimos 5 anos. Este dado inclui vítimas de ameaças, torturas, prisões e outros tipos de violência.</li>
-                    <li><strong>Ameaças de Morte:</strong> O total de ameaças de morte em 2023 foi de 218, um crescimento de 16 em relação a 2022. Esta é uma tática de intimidação crucial para desmobilizar os movimentos sociais e a luta pela terra.</li>
-                    <li><strong>Tortura:</strong> O registro de tortura foi o maior em 38 anos de pesquisa, com 16 casos registrados.</li>
-                </ul>
+                <h3>1. 🗺️ Conflitos por Terra e pela Água</h3>
+                <p>Dos 1.286 conflitos por terra em 2025, 1.186 foram ocorrências de violência ligadas à ocupação e à posse da terra, 90 foram ocupações ou retomadas e 10 foram acampamentos. A CPT registra separadamente os diferentes desdobramentos de um conflito. Em 2025, as ocorrências por terra abrangeram 969 áreas ou localidades.</p>
+                <p>Os registros de conflitos pela água caíram de 269 em 2024 para 148 em 2025.</p>
             </article>
 
             <article>
-                <h3>2. 🗺️ Conflitos por Terra e Uso de Território</h3>
-                <p>Os conflitos não se limitam à disputa pela terra, mas se estendem ao uso dos recursos e dos territórios tradicionais.</p>
-                <ul>
-                    <li><strong>Conflitos por Terra:</strong> O número de conflitos por terra se manteve elevado, totalizando <strong>1.696</strong> ocorrências.</li>
-                    <li><strong>Ocupação e Posse:</strong> As ocupações e retomadas de terra caíram (de 220 para <strong>199</strong> ocorrências), mas o número de famílias desalojadas em 2023 foi de <strong>2.049</strong>, um aumento de 6% em relação a 2022.</li>
-                    <li><strong>Territórios Quilombolas:</strong> Houve um aumento de <strong>44,5%</strong> nos conflitos em Territórios Quilombolas, saltando de 128 em 2022 para <strong>185</strong> em 2023.</li>
-                    <li><strong>Terras Indígenas:</strong> As invasões em Terras Indígenas se mantiveram em patamar elevado, totalizando <strong>255</strong> ocorrências.</li>
-                </ul>
+                <h3>2. 👷 Trabalho Análogo à Escravidão</h3>
+                <p>Em 2025, os 159 conflitos trabalhistas registrados pela CPT corresponderam a casos de trabalho análogo à escravidão no meio rural. A publicação contabilizou 1.991 pessoas resgatadas dessas condições. <a href="https://cptnacional.org.br/wp-content/uploads/2026/06/ConflitonoCampoBrasil25_web.pdf#page=138">Conflitos no Campo Brasil 2025, capítulo sobre trabalho escravo</a></p>
             </article>
 
             <article>
-                <h3>3. 🕊️ Implicações para a Reforma Agrária</h3>
-                <p>Os dados de 2023 reforçam a relevância do seu trabalho ao demonstrar que a falta de uma efetiva Reforma Agrária gera violência sistêmica:</p>
-                <ul>
-                    <li><strong>Justiça Tardia:</strong> O aumento da violência, especialmente as ameaças e a tortura, sugere que o avanço do Agronegócio (que você identificou nos dados do MapBiomas) é acompanhado pela intimidação direta de movimentos e lideranças que ousam confrontar o latifúndio e a grilagem.</li>
-                    <li><strong>Alvos da Violência:</strong> O foco da violência e das invasões em Terras Indígenas e Quilombolas evidencia que a disputa pela terra não é apenas econômica, mas também étnica e cultural, mostrando a pressão do modelo de desenvolvimento sobre as formas tradicionais de uso da terra.</li>
-                    <li><strong>Desalojamentos:</strong> O alto número de famílias desalojadas mostra que a ausência de uma política ativa de assentamentos leva à violência e à perda de moradia e meios de subsistência para milhares de famílias rurais.</li>
-                </ul>
-                <p>Link de referência: <a href="https://cptnacional.org.br/documento/release-geral-2024" target="_blank" rel="noopener noreferrer">https://cptnacional.org.br/documento/release-geral-2024</a></p>
+                <h3>3. 📅 Revisões da Série Histórica</h3>
+                <p>A edição de 2025 registra 2.077 conflitos em 2022 e 2.261 em 2023. A CPT pode revisar totais já divulgados, por isso as comparações desta seção usam a série publicada na edição de 2025.</p>
             </article>
         </section>
 
         <section id="desafio">
-            <h2>7. 🛑 O Desafio de Classificar a Terra Improdutiva</h2>
-            <p>O Brasil adota o conceito de Função Social da Propriedade (Artigo 186 da Constituição Federal de 1988). A terra é considerada produtiva—e, portanto, não passível de desapropriação para fins de Reforma Agrária—apenas se cumprir quatro requisitos simultâneos:</p>
+            <h2>7. Função social da propriedade e concentração fundiária</h2>
+            <p>O art. 186 da Constituição Federal exige o cumprimento simultâneo de quatro requisitos para que a propriedade rural cumpra sua função social.</p>
             <ol>
-                <li>Aproveitamento racional e adequado.</li>
-                <li>Utilização adequada dos recursos naturais e preservação do meio ambiente.</li>
-                <li>Observância das relações de trabalho (direitos do trabalhador).</li>
-                <li>Exploração que favoreça o bem-estar dos proprietários e trabalhadores.</li>
+                <li>Aproveitar o imóvel de forma racional e adequada.</li>
+                <li>Usar adequadamente os recursos naturais e preservar o meio ambiente.</li>
+                <li>Respeitar as normas que regem as relações de trabalho.</li>
+                <li>Conduzir a atividade de modo a favorecer o bem-estar de proprietários e trabalhadores.</li>
             </ol>
-            <p>Uma terra se torna "improdutiva" (ou que não cumpre sua função social) se falhar em qualquer um desses pontos.</p>
+            <p>Em setembro de 2023, no julgamento da ADI 3.865, o STF decidiu que a proteção da propriedade produtiva contra a desapropriação para reforma agrária exige também o cumprimento da função social. A Constituição protege ainda a pequena e a média propriedade rural quando seu titular possui um único imóvel rural. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art184">Constituição Federal, arts. 184 a 186</a> · <a href="https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=513467&amp;ori=1">STF, julgamento da ADI 3.865</a></p>
 
             <article>
-                <h3>1. 🔍 Falta de Fiscalização e Inventário</h3>
-                <p>O órgão responsável por fiscalizar e emitir o Grau de Eficiência na Exploração (GME) e o Grau de Eficiência Social (GES) é o INCRA (Instituto Nacional de Colonização e Reforma Agrária).</p>
+                <h3>1. 🔍 Como o Incra Afere a Produtividade</h3>
+                <p>O Instituto Nacional de Colonização e Reforma Agrária (Incra) usa dois indicadores para aferir a produtividade do imóvel rural.</p>
                 <ul>
-                    <li>O problema é que o INCRA não possui capacidade ou recursos para realizar um levantamento sistemático e atualizado de todos os milhões de hectares de latifúndios no país.</li>
-                    <li>A fiscalização costuma ser pontual, realizada geralmente após a denúncia ou ocupação de uma área por movimentos sociais (como o MST), ou seja, é uma fiscalização reativa, e não um inventário nacional.</li>
+                    <li><strong>GUT — Grau de Utilização da Terra.</strong> É a proporção da área aproveitável do imóvel que está efetivamente em uso. O mínimo legal é de 80%.</li>
+                    <li><strong>GEE — Grau de Eficiência na Exploração.</strong> É calculado com base nos índices oficiais de rendimento da produção e de lotação pecuária. O mínimo legal é de 100%.</li>
                 </ul>
+                <p>Os dois índices integram a avaliação do aproveitamento racional e adequado da propriedade, um dos requisitos da função social. <a href="https://www.planalto.gov.br/ccivil_03/leis/l8629compilado.htm">Lei nº 8.629/1993, arts. 6º e 9º</a> · <a href="https://www.gov.br/incra/pt-br/assuntos/reforma-agraria/obtencao-de-terras">Incra, obtenção de terras</a></p>
             </article>
 
             <article>
-                <h3>2. 📊 Estimativas e Contexto (Não um Dado Oficial)</h3>
-                <p>Embora não haja um número oficial recente, as estimativas de organizações ligadas à Reforma Agrária e estudos acadêmicos apontam para números significativos que demonstram o potencial para a distribuição de terras:</p>
-                <ul>
-                    <li><strong>Concentração Fundiária:</strong> Estudos mostram que os 2% dos maiores proprietários rurais controlam quase 50% da área agrícola do Brasil.</li>
-                    <li><strong>Estimativas Acadêmicas:</strong> Organizações e pesquisadores frequentemente estimam que o Brasil tem dezenas de milhões de hectares que poderiam ser destinados à Reforma Agrária (incluindo terras devolutas e terras improdutivas), mas esses números variam amplamente dependendo dos critérios de produtividade aplicados.</li>
-                </ul>
-            </article>
-
-            <article>
-                <h3>3. 🧑‍🌾 Quem Compõe Esse Grupo</h3>
-                <p>O grupo dos 2% é composto, historicamente e atualmente, por:</p>
-                <ul>
-                    <li><strong>Famílias Oligárquicas Tradicionais:</strong> Descendentes das antigas elites coloniais e imperiais que herdaram e expandiram as grandes extensões de terra.</li>
-                    <li><strong>Grandes Empresários do Agronegócio:</strong> Investidores, fazendeiros e grupos empresariais que utilizam as vastas áreas para a produção de commodities (principalmente soja, milho e cana-de-açúcar) em larga escala, com foco na exportação.</li>
-                    <li><strong>Grupos Financeiros:</strong> Grandes corporações e holdings que veem a terra como um ativo financeiro ou um investimento seguro, utilizando-a muitas vezes de forma especulativa (acumulação de terras, ou grilagem).</li>
-                </ul>
-            </article>
-
-            <article>
-                <h3>4. ⚖️ O Poder e a Consequência (A Base da Reforma Agrária)</h3>
-                <p>O poder dessa minoria é a razão central para a necessidade de Reforma Agrária no Brasil:</p>
-                <ul>
-                    <li><strong>Concentração de Riqueza:</strong> Embora representem apenas 2% dos estabelecimentos rurais, eles controlam quase 50% da área rural total do Brasil.</li>
-                    <li><strong>Poder Político:</strong> Essa elite fundiária se organiza politicamente por meio da chamada "Bancada Ruralista" no Congresso Nacional, que defende os interesses do latifúndio e exerce forte influência para limitar ou inviabilizar a desapropriação de terras e o avanço da Reforma Agrária.</li>
-                    <li><strong>Contraste Social:</strong> A posse dessa terra altamente concentrada está em contraste direto com os milhões de trabalhadores rurais sem-terra ou assentados em pequenas parcelas, reforçando a extrema desigualdade social e fundiária que o país enfrenta.</li>
-                </ul>
-                <p>Em essência, os 2% são o reflexo da estrutura de terra criada no início da colonização e o principal obstáculo político e econômico para a democratização do acesso à terra.</p>
+                <h3>2. 📊 A Concentração de Terras no Brasil</h3>
+                <div class="data-table" tabindex="0" role="region" aria-labelledby="concentration-caption">
+                    <table aria-describedby="concentration-source">
+                        <caption id="concentration-caption">Distribuição dos estabelecimentos agropecuários em 2017</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Grupo</th>
+                                <th scope="col">Estabelecimentos</th>
+                                <th scope="col">Área total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">1.000 ha ou mais</th><td><strong>1%</strong></td><td><strong>47,6%</strong></td></tr>
+                            <tr><th scope="row">Demais estabelecimentos</th><td>99%</td><td>52,4%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p id="concentration-source" class="chart-caption">Percentuais do Censo Agropecuário 2017. <a href="https://biblioteca.ibge.gov.br/visualizacao/periodicos/3096/agro_2017_resultados_definitivos.pdf#page=68">Resultados definitivos do IBGE, Tabela 6</a> · <a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8">Agência de Notícias do IBGE</a></p>
+                <p>O IBGE conta estabelecimentos agropecuários como unidades de produção. Uma pessoa ou empresa pode controlar mais de um estabelecimento. Os 47,6% têm como referência a área total dos estabelecimentos recenseados. <a href="https://www.ibge.gov.br/estatisticas/economicas/agricultura-e-pecuaria/21814-2017-censo-agropecuario.html?edicao=23751&amp;t=resultados">IBGE, metodologia do Censo Agropecuário</a></p>
             </article>
         </section>
 
         <section id="politicas">
-            <h2>8. 📜 Políticas e instrumentos que favorecem o agronegócio</h2>
+            <h2>8. Políticas e instrumentos que favorecem o agronegócio</h2>
             
             <article>
                 <h3>1. 🚢 Regime de Drawback</h3>
-                <p>Permite isenção ou suspensão de tributos sobre insumos usados em produtos destinados à exportação, reduzindo o custo de produção para exportadores do agro.</p>
+                <p>Permite suspender ou isentar tributos sobre insumos usados em produtos destinados à exportação, conforme a modalidade e as condições do regime. <a href="https://www.gov.br/siscomex/pt-br/informacoes/drawback">Siscomex</a></p>
+                <p><strong>Exemplo.</strong> Um frigorífico pode adquirir insumos autorizados com tributos suspensos e depois comprovar a exportação do frango produzido. A Secretaria de Comércio Exterior identificou empresas da cadeia de frango congelado entre as usuárias do regime. <a href="https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/noticias/2020/novembro/secretaria-de-comercio-exterior-lanca-paineis-sobre-desempenho-de-drawback">Dados da Secex</a></p>
             </article>
 
             <article>
-                <h3>2. 💸 Programas de reintegração tributária (REINTEGRA e similares)</h3>
-                <p>Devolvem parte de tributos pagos ao longo da cadeia de produção às empresas exportadoras, estimulando suas margens operacionais.</p>
+                <h3>2. 💸 Reintegra</h3>
+                <p>O regime permite apurar um crédito calculado sobre a receita de exportação de bens industrializados no Brasil que atendam aos critérios do programa.</p>
+                <p><strong>Exemplo.</strong> Uma torrefadora brasileira que exporta café torrado pode apurar o crédito se o produto estiver enquadrado no decreto e respeitar o limite de insumos importados. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/decreto/d8415.htm">Decreto nº 8.415/2015, arts. 2º e 5º e anexo</a></p>
             </article>
 
             <article>
                 <h3>3. 🧾 Lei Kandir (ICMS)</h3>
-                <p>Desonera a circulação de mercadorias destinadas à exportação do ICMS, tornando produtos primários (como soja em grão) mais atraentes.</p>
+                <p>A Lei Kandir estabelece a não incidência de ICMS nas operações que destinam mercadorias ao exterior, inclusive produtos primários.</p>
+                <p><strong>Exemplo.</strong> Quando uma cooperativa brasileira vende soja em grão diretamente a um comprador de outro país, a operação de exportação ocorre sem incidência de ICMS. <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm">Lei Complementar nº 87/1996, art. 3º, II</a></p>
             </article>
 
             <article>
                 <h3>4. 🏦 Linhas de crédito público</h3>
-                <p>Créditos específicos e financiamentos via BNDES e crédito rural facilitam expansão e adoção de tecnologia de escala.</p>
+                <p>Linhas de crédito rural financiam investimentos com finalidades e públicos definidos em cada programa.</p>
+                <ul>
+                    <li><strong>Moderfrota.</strong> Um produtor rural ou uma cooperativa de produção pode financiar a compra de um trator ou de uma colheitadeira. <a href="https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/moderfrota/">BNDES — Moderfrota</a></li>
+                    <li><strong>Pronaf Mais Alimentos.</strong> Uma família agricultora que se enquadre no Pronaf pode financiar um sistema de irrigação para a produção. <a href="https://www.bndes.gov.br/wps/portal/site/home/financiamento/produto/pronaf-mais-alimentos">BNDES — Pronaf Mais Alimentos</a></li>
+                </ul>
             </article>
 
             <article>
                 <h3>5. 📉 Incentivos fiscais e renúncias</h3>
-                <p>Regimes, isenções e tratamentos especiais reduzem a carga tributária para atividades exportadoras e cadeias integradas ao agronegócio.</p>
+                <p>Tratamentos tributários específicos também alcançam insumos vendidos no mercado interno.</p>
+                <p><strong>Exemplo.</strong> Uma venda interestadual de sementes certificadas destinadas ao plantio pode ter redução na base de cálculo do ICMS, conforme o enquadramento e as condições do convênio. <a href="https://www.confaz.fazenda.gov.br/legislacao/convenios/1997/CV100_97">Confaz — Convênio ICMS 100/97, cláusula primeira, V</a></p>
             </article>
 
             <article>
-                <h3>6. 🤝 Lobby e bancada ruralista</h3>
-                <p>A atuação organizada da Frente Parlamentar da Agropecuária influencia políticas e manutenção de benefícios fiscais.</p>
+                <h3>6. 🤝 Atuação da bancada ruralista</h3>
+                <p>A Frente Parlamentar da Agropecuária (FPA) apresenta e defende pautas do setor no Congresso.</p>
+                <p><strong>Exemplo documentado.</strong> Em 2025, a FPA defendeu que os recursos do Plano Safra e do Seguro Rural fossem tratados como despesas obrigatórias, para evitar bloqueios na execução do orçamento. A tentativa de incluir subsídios agrícolas entre as despesas obrigatórias na Lei de Diretrizes Orçamentárias de 2025 foi vetada pelo Executivo. <a href="https://www.camara.leg.br/noticias/1138445-frente-parlamentar-da-agropecuaria-quer-incluir-plano-safra-nas-despesas-obrigatorias-do-orcamento">Agência Câmara de Notícias</a></p>
             </article>
 
             <article>
-                <h3>7. 🗂️ Resumo Geral:</h3>
-                <ul>
-                    <li><strong>Beneficiários principais:</strong> grandes proprietários rurais, cooperativas de larga escala, tradings e operadores logísticos.</li>
-                    <li><strong>Menos beneficiados:</strong> agricultores familiares sem escala, trabalhadores rurais sem terra, comunidades tradicionais e assentamentos.</li>
-                </ul>
-                <p>Programas de incentivo favorecem empresas exportadoras, enquanto renúncias fiscais agregadas representam valores significativos.</p>
+                <h3>7. 🗂️ Quem pode acessar e quem acessa de fato</h3>
+                <p>O público depende do instrumento. Uma agroindústria exportadora pode se enquadrar no Reintegra, enquanto uma família agricultora pode acessar uma linha de crédito do Pronaf.</p>
+                <p><strong>Exemplo de análise.</strong> Para avaliar a distribuição do crédito rural, é possível comparar o número de contratos e o volume financiado por programa e por faixa de valor em uma mesma safra. <a href="https://dadosabertos.bcb.gov.br/dataset/matrizdadoscreditorural">Banco Central — Matriz de Dados do Crédito Rural</a></p>
             </article>
         </section>
 
         <section id="plano-pratico">
-            <h2>9. 📝 Plano prático: Como distribuir terras em uma Reforma Agrária</h2>
+            <h2>9. Plano prático para a distribuição de terras</h2>
             <article>
                 <h3>1) 🗺️ Identificar e qualificar terras passíveis de distribuição</h3>
                 <p>Fontes: terras públicas ociosas, áreas desapropriadas por função social. Mapeamento: usar MapBiomas/CAR/CNIR/INCRA para criar camada cartográfica com polígonos candidatos.</p>
@@ -541,49 +611,160 @@
             <p><strong>Proposta de distribuição:</strong> as terras serão distribuídas segundo um modelo misto (assentamentos familiares e cooperativos), priorizando famílias sem terra, trabalhadores rurais e comunidades tradicionais. Cada lote terá dimensão compatível com o tipo de produção local (ex.: 2–20 ha para agricultura familiar em zonas rurais; 0,02–0,2 ha para lotes periurbanos de moradia/produtivos). A seleção será pública, com edital, comissão plural e sorteio quando necessário. A titulação será progressiva: concessão inicial e título definitivo após comprovação de uso produtivo e cumprimento de compromissos socioambientais. Todos os assentamentos receberão infraestrutura básica, assistência técnica contínua e acesso a linhas de crédito e mercados institucionais.</p>
         </section>
 
-        <section id="conclusao-final">
-            <h2>10. 🌱 Conclusão Final: O futuro da terra brasileira</h2>
-            <p><strong>A Reforma Agrária é mais do que um ato de distribuição de terras; é um projeto de país.</strong> Envolve justiça social, combate à desigualdade histórica e reestruturação da produção de alimentos. O Brasil possui um vasto território, e a função social da terra (prevista na Constituição de 1988) exige que o uso da propriedade privada beneficie a coletividade, e não apenas o seu detentor.</p>
-            <p>A experiência mostra que o sucesso não depende apenas da desapropriação, mas sim da implementação de <strong>políticas públicas robustas</strong> que ofereçam crédito, assistência técnica e infraestrutura para garantir que os assentamentos se tornem produtivos, sustentáveis e fontes de riqueza para o país.</p>
-            <p>Considerando que o Brasil tem <strong>851,5 milhões de hectares, somente o agronegócio ocupa de 300 a 350 milhões de hectares.</strong></p>
-            <p>Em 2019, o IBGE estimou que o país possui aproximadamente <strong>4,5 milhões de hectares de áreas urbanizadas.</strong></p>
-            <p>Em março de 2025, a OBPopRua da UFMG registrou cerca de <strong>335 mil pessoas em situação de rua no país.</strong></p>
-            <p>Em 2022, o IBGE apontou que <strong>588 mil imóveis estão vazios apenas no estado de São Paulo.</strong></p>
-            <div class="destaque-final">
-                <em>"O problema da terra no Brasil nunca foi a falta de espaço, mas sim a falta de <strong>democracia</strong>."</em>
+        <section id="experiencias-internacionais">
+            <h2>10. Experiências internacionais</h2>
+            <p>Japão, Coreia do Sul e Taiwan ampliaram o acesso dos agricultores à propriedade da terra no pós-guerra. As séries abaixo registram a queda na proporção de famílias agrícolas classificadas como arrendatárias em cada caso.</p>
+            <div class="data-table" tabindex="0" role="region" aria-labelledby="tenancy-caption">
+                <table aria-describedby="tenancy-source">
+                    <caption id="tenancy-caption">Famílias agrícolas arrendatárias</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Economia</th>
+                            <th scope="col">Antes</th>
+                            <th scope="col">Depois</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Japão</th><td>43,5% (1947)</td><td>9% (1950)</td></tr>
+                        <tr><th scope="row">Coreia do Sul</th><td>48,9% (1945)</td><td>7% (1965)</td></tr>
+                        <tr><th scope="row">Taiwan</th><td>39,1% (1946)</td><td>17,4% (1955)</td></tr>
+                    </tbody>
+                </table>
             </div>
+            <p id="tenancy-source" class="chart-caption">Os intervalos variam entre os casos. <a href="https://central.bac-lac.gc.ca/.item?app=Library&amp;id=TC-NSHD-21776&amp;oclc_number=992155914&amp;op=pdf#page=38">Chen (2013), Land Reform and Structural Transformation, tabela 1</a></p>
+
+            <article>
+                <h3>Japão</h3>
+                <p>Entre 1947 e 1950, o governo adquiriu terras de proprietários e transferiu cerca de 1,9 milhão de hectares aos agricultores que as cultivavam, incluindo terras públicas. Na reconstrução, o país também investiu em pesquisa, extensão e infraestrutura agrícola e regulou a compra e a distribuição de arroz. <a href="https://documents1.worldbank.org/curated/en/149401468331189545/pdf/561400NWP0JP0v1an1Korea1Taiwan10908.pdf#page=12">Banco Mundial, estudo sobre políticas agrícolas no Japão, na Coreia e em Taiwan</a></p>
+                <p>Na indústria, o governo adotou incentivos à modernização e criou bancos públicos de desenvolvimento e de financiamento às exportações no início dos anos 1950. <a href="https://www.rieti.go.jp/en/papers/contribution/okazaki/06.html">RIETI, história da política industrial japonesa</a></p>
+            </article>
+            <article>
+                <h3>Coreia do Sul</h3>
+                <p>A reforma aprovada em 1949 limitou o tamanho das propriedades e transferiu terras a agricultores arrendatários. Nas décadas seguintes, a reconstrução após a Guerra da Coreia, a ampliação da educação e a promoção das exportações industriais também moldaram o emprego e o crescimento. <a href="https://central.bac-lac.gc.ca/.item?app=Library&amp;id=TC-NSHD-21776&amp;oclc_number=992155914&amp;op=pdf#page=35">Land Reform and Structural Transformation, capítulo 3</a> · <a href="https://documents1.worldbank.org/curated/en/945581544564756369/pdf/A-Resurgent-East-Asia-Navigating-a-Changing-World.pdf">Banco Mundial, A Resurgent East Asia</a></p>
+            </article>
+            <article>
+                <h3>Taiwan</h3>
+                <p>A reforma passou pelo controle dos aluguéis agrícolas, pela transferência de terras públicas e pela redistribuição de terras privadas a partir de 1953. Kim e Wang estimaram ganhos no rendimento do arroz na fase de terras públicas. Para a transferência de terras privadas, as estimativas de ganho foram imprecisas. Fertilizantes e variedades de maior rendimento também ajudam a explicar a evolução agrícola do período. <a href="https://jenkuanwang.github.io/file/Kim_Wang_land_reform.pdf">Kim e Wang, Roots of the Taiwanese Miracle?, documento de trabalho</a></p>
+                <p>A estratégia industrial passou a estimular indústrias leves voltadas à exportação. Em 1966, o governo abriu a primeira zona de processamento para exportação em Kaohsiung. <a href="https://history.ey.gov.tw/en/Items/premier-yen-chia-kan-hosts-the-inauguration-of-the-kaohsiung-export-processing-zone/">Arquivo do Yuan Executivo de Taiwan, inauguração da zona de Kaohsiung</a></p>
+            </article>
+            <p>Num modelo para os três casos, İşcan (2018) estimou uma contribuição relevante da redistribuição para a mudança do emprego entre setores, com efeito pequeno sobre a renda por pessoa. A comparação com o Brasil exige considerar a escala dos estabelecimentos, as culturas produzidas, o crédito e a capacidade de execução em cada contexto. <a href="https://ideas.repec.org/a/oup/ajagec/v100y2018i3p732-761..html">İşcan, American Journal of Agricultural Economics, resumo</a></p>
+        </section>
+
+        <section id="resultados-assentamentos">
+            <h2>11. Resultados dos assentamentos brasileiros</h2>
+            <p>Um estudo do Incra identificou <strong>557.695 estabelecimentos da reforma agrária</strong> ao cruzar o Censo Agropecuário de 2017 com registros administrativos. Essas unidades ocupavam cerca de <strong>1,59 milhão de pessoas</strong> na data de referência e somavam aproximadamente <strong>R$ 11 bilhões de renda bruta</strong> no levantamento. São medidas de estabelecimentos em 2017. Para medir a renda disponível das famílias, é preciso incorporar despesas, dívidas e rendimentos de outras fontes. <a href="https://www.gov.br/incra/pt-br/centrais-de-conteudos/publicacoes/assentamentos_censo_revisado.pdf/@@display-file/file#page=2">Incra, Estabelecimentos da Reforma Agrária no Censo Agropecuário 2017</a></p>
+
+            <article>
+                <h3>Produção, renda e cooperativismo</h3>
+                <p>Milho, mandioca e feijões estavam entre as lavouras temporárias mais frequentes no estudo. O milho liderava em área colhida, seguido pela soja. <a href="https://www.gov.br/incra/pt-br/centrais-de-conteudos/publicacoes/assentamentos_censo_revisado.pdf/@@display-file/file#page=112">Incra, tabelas 79 a 82</a></p>
+                <p>Em seis áreas estudadas por Heredia e colaboradores na safra de 1998/99, a renda familiar bruta estimada vinha, em média, do lote (69%), de trabalho externo (14%) e de benefícios previdenciários (17%). A composição variava entre as áreas estudadas. <a href="https://socialsciences.scielo.org/scielo.php?pid=S1413-05802005000100001&amp;script=sci_arttext">Heredia e colaboradores, impactos regionais</a></p>
+                <p>Cerca de <strong>45%</strong> dos produtores no recorte do Incra estavam associados a cooperativas ou entidades de classe. Para avaliar a organização coletiva, vale medir quanto da produção é vendido em conjunto, quantos membros usam os serviços e quanto custa manter o beneficiamento e a distribuição. <a href="https://www.gov.br/incra/pt-br/centrais-de-conteudos/publicacoes/assentamentos_censo_revisado.pdf/@@display-file/file#page=183">Incra, capítulo 9.8</a></p>
+            </article>
+            <article>
+                <h3>Permanência e dificuldades</h3>
+                <p>No recorte de 2017, <strong>14%</strong> dos estabelecimentos receberam orientação ou assistência técnica e <strong>11,4%</strong> obtiveram financiamento no período de referência. <a href="https://www.gov.br/incra/pt-br/centrais-de-conteudos/publicacoes/assentamentos_censo_revisado.pdf/@@display-file/file#page=174">Incra, orientação técnica</a> · <a href="https://www.gov.br/incra/pt-br/centrais-de-conteudos/publicacoes/assentamentos_censo_revisado.pdf/@@display-file/file#page=182">Incra, financiamento</a></p>
+                <p>Um estudo do assentamento Francisco Julião, no Rio de Janeiro, descreve como a falta de recursos para investir e a dificuldade de trabalhar o lote pesaram em decisões de saída. <a href="https://e-revista.unioeste.br/index.php/temposhistoricos/pt_BR/article/view/20552">Tempos Históricos, estudo sobre evasão e permanência</a></p>
+                <p>Uma avaliação de permanência deve acompanhar as famílias desde a instalação, inclusive as que saíram, e registrar motivos como falta de renda, saída voluntária ou transferência. Medir renda líquida e estabilidade das vendas ao longo dos anos permite avaliar resultados que um retrato de 2017 sozinho deixa em aberto.</p>
+            </article>
+        </section>
+
+        <section id="viabilidade-economica">
+            <h2>12. Viabilidade econômica</h2>
+            <p>O custo por família depende do preço da terra, das condições do imóvel, das obras necessárias e de quantas famílias são efetivamente instaladas. As referências abaixo usam recortes e unidades diferentes.</p>
+            <article>
+                <h3>Quanto custa instalar e manter</h3>
+                <ul>
+                    <li><strong>Obtenção da terra.</strong> No Acre, o Incra estimou valores de aproximadamente <strong>R$ 159 mil a R$ 795 mil por família</strong> em três mercados regionais, com a área média dos lotes e os preços de referência do imóvel em 2025. O cálculo estima o componente fundiário. <a href="https://www.gov.br/incra/pt-br/assuntos/governanca-fundiaria/relatorio-de-analise-de-mercados-de-terras/RAMT_SR14_AC_2025.pdf#page=58">Incra, Relatório de Análise de Mercado de Terras do Acre, tabela 12</a></li>
+                    <li><strong>Instalação e obras.</strong> O Incra publica limites de até <strong>R$ 8 mil</strong> na modalidade Apoio Inicial e até <strong>R$ 16 mil</strong> na modalidade Fomento. Obras de estradas e abastecimento de água seguem orçamento próprio. A Instrução Normativa nº 150/2025 fixa referências máximas para planejamento e execução de infraestrutura básica por família assentada. <a href="https://www.gov.br/incra/pt-br/assuntos/reforma-agraria/credito">Incra, Crédito Instalação</a> · <a href="https://www.gov.br/incra/pt-br/centrais-de-conteudos/legislacao/instrucao-normativa">Incra, IN nº 150/2025 e retificação</a></li>
+                    <li><strong>Manutenção.</strong> Em 2021, a Prefeitura de São Gabriel (RS) divulgou um convênio de <strong>R$ 1,461 milhão</strong> para reforma e manutenção de vias internas de três assentamentos. O valor se refere ao convênio. Um orçamento anual deve estimar extensão e frequência dos serviços, combustível, mão de obra e reparos de estradas e sistemas de água. <a href="https://www.saogabriel.rs.gov.br/noticias/sao-gabriel-busca-recursos-no-incra-para-estradas-internas">Prefeitura de São Gabriel, convênios de estradas</a></li>
+                </ul>
+                <p>Para chegar ao custo público por família, o projeto precisa apurar a despesa executada com terra, obras, habitação, assistência técnica e administração, incluindo a manutenção durante o período avaliado. O denominador deve corresponder às famílias efetivamente atendidas pela mesma despesa.</p>
+            </article>
+            <article>
+                <h3>Como estimar o retorno e o prazo</h3>
+                <p>O fluxo anual do projeto deve comparar os custos e benefícios adicionais com o uso provável da área sem a intervenção. A análise deve calcular o saldo fiscal, a renda da família após despesas e parcelas do crédito e o saldo social, que inclui efeitos além do orçamento público. Trazer os fluxos a valor presente permite calcular o retorno líquido e verificar em que ano o saldo acumulado descontado se torna positivo. Testar variações de produtividade, preços, atrasos nas obras e despesas recorrentes mostra como o resultado depende do cenário. <a href="https://www.gov.br/casacivil/pt-br/assuntos/governanca/comite-interministerial-de-governanca/arquivos/avaliacao-de-politicas-publicas-guia-pratico-de-analise-ex-ante.pdf#page=178">Casa Civil e Ipea, guia de análise ex ante</a></p>
+                <p>Uma avaliação do Programa Nacional de Crédito Fundiário encontrou ganhos de produção após os primeiros três anos de propriedade e evidência mais clara de ganhos de renda entre participantes com mais tempo no programa. O estudo também aponta que o pagamento das dívidas absorveu parte dos ganhos. Esse é um resultado de uma modalidade financiada de acesso à terra. O prazo de retorno de um assentamento do Incra exige um fluxo de custos e benefícios do próprio projeto. <a href="https://economics.ucr.edu/docs/helfand/Helfand%20PNCF%20JDE%202019.pdf#page=16">Helfand, Sielawa e Singhania, Journal of Development Economics</a></p>
+            </article>
+        </section>
+
+        <section id="consumidor-urbano">
+            <h2>13. Impacto sobre o consumidor urbano</h2>
+            <p>Heredia e colaboradores registraram, em alguns municípios estudados na safra de 1998/99, maior diversidade de alimentos e quedas de preços sobretudo em feiras livres. O preço na cidade depende do volume vendido, da regularidade da oferta e dos custos entre a produção e o varejo. Medir o efeito em outras cidades exige acompanhar seus mercados. <a href="https://socialsciences.scielo.org/scielo.php?pid=S1413-05802005000100001&amp;script=sci_arttext">Heredia e colaboradores, impactos regionais</a></p>
+            <article>
+                <h3>Preços e abastecimento</h3>
+                <p>Para testar se os assentamentos ampliam a oferta urbana, selecionar produtos e acompanhar volume, origem e preço no atacado nas Centrais de Abastecimento. Em seguida, comparar os preços no varejo para os mesmos produtos e regiões, observando sazonalidade, clima, frete e oferta de outras regiões. O Prohort reúne dados do atacado de hortigranjeiros. O IPCA mede a variação dos preços no varejo em suas áreas de cobertura. <a href="https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/hortigranjeiros-prohort/arquivo-de-dados/arquivos-de-dados">Conab, dados do Prohort</a> · <a href="https://sidra.ibge.gov.br/tabela/7060">IBGE, séries do IPCA por grupo e subitem</a></p>
+                <p>As compras do Programa de Aquisição de Alimentos e do Programa Nacional de Alimentação Escolar podem abrir canais de entrega para fornecedores assentados. Registros de contratos, produtos e volumes entregues ajudam a medir esse canal de abastecimento. <a href="https://www.gov.br/incra/pt-br/assuntos/reforma-agraria/assentamentos">Incra, comercialização da produção</a></p>
+            </article>
+            <article>
+                <h3>Emprego, renda e desenvolvimento regional</h3>
+                <p>Investigar se a produção e o consumo das famílias movimentam o comércio, o transporte e o beneficiamento na região exige acompanhar empregos, salários e renda domiciliar. O Novo Caged cobre o emprego formal. Pesquisas domiciliares ajudam a observar trabalho por conta própria, informalidade e outras fontes de renda. Comparar a evolução de regiões abastecidas pelos assentamentos com a de regiões semelhantes ajuda a testar as hipóteses. <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/o-pdet/o-que-e-o-novo-caged">Ministério do Trabalho e Emprego, Novo Caged</a> · <a href="https://biblioteca.ibge.gov.br/visualizacao/livros/liv101760.pdf">IBGE, Síntese de Indicadores Sociais</a></p>
+            </article>
+        </section>
+
+        <section id="limitacoes-riscos">
+            <h2>14. Limitações e riscos</h2>
+            <p>Um assentamento pode enfrentar dificuldades em uma dimensão e avançar em outra. A avaliação deve definir critérios de desempenho e acompanhar projetos em diferentes fases, inclusive os que perderam famílias ou ficaram com obras paralisadas.</p>
+            <article>
+                <h3>Saída de famílias, logística e custos fiscais</h3>
+                <p>Estudos de evasão registram situações de abandono e troca de lotes. No extremo sul do Brasil, a evasão foi analisada em relação ao acesso a crédito, infraestrutura, solo e assistência técnica. Uma auditoria do TCU apontou o risco de consolidar assentamentos com infraestrutura inadequada e dificuldades para coordenar a assistência técnica. <a href="https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1045841/1/Textoparadiscussao45.pdf#page=94">Embrapa, Assentamentos rurais no Brasil: uma releitura</a> · <a href="https://portal.tcu.gov.br/imprensa/noticias/faltam-informacoes-sobre-programas-do-governo-federal-voltados-a-inclusao-produtiva">TCU, auditoria sobre inclusão produtiva</a></p>
+                <p>Atrasos e reparos podem aumentar os custos públicos. Estradas interrompidas ou transporte sem refrigeração, quando necessária, podem reduzir a regularidade das entregas e causar perdas. Acompanhar a permanência das famílias, as obras entregues, o custo anual de manutenção e a perda de produtos ajuda a identificar onde o projeto ficou aquém das metas.</p>
+            </article>
+            <article>
+                <h3>Economias de escala</h3>
+                <p>Em atividades intensivas em máquinas, lotes pequenos podem elevar o custo unitário quando reduzem a utilização dos equipamentos. O efeito depende da cultura, do maquinário e da disponibilidade de serviços compartilhados. Comparar custo por tonelada, horas de máquina, produtividade por hectare e margens ajuda a avaliar se aluguel, operação cooperada ou beneficiamento em conjunto preservam ganhos de escala. <a href="https://economics.yale.edu/sites/default/files/2024-04/p1773.pdf">Foster e Rosenzweig, Journal of Political Economy</a></p>
+            </article>
+            <article>
+                <h3>Impactos ambientais</h3>
+                <p>Schneider e Peres documentaram conversão de vegetação e incêndios em áreas de assentamento da Amazônia, com padrões associados ao acesso por estradas. A localização do projeto, o uso anterior da área e o entorno importam para interpretar os resultados. Uma avaliação ambiental deve acompanhar cobertura nativa, fogo, erosão e qualidade da água antes e depois da implantação, com áreas comparáveis no entorno. <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0134016">Schneider e Peres, PLOS ONE</a></p>
+            </article>
+        </section>
+
+        <section id="conclusao-final">
+            <h2>15. Conclusão sobre o uso da terra no Brasil</h2>
+            <p>A reforma agrária busca ampliar o acesso à terra e melhorar as condições de vida no campo. A proposta deste trabalho inclui crédito, assistência técnica e infraestrutura nos assentamentos. Seus resultados podem ser acompanhados com indicadores de produção, renda e conservação ambiental.</p>
+            <p>As comparações históricas documentam mudanças na ocupação do território brasileiro. Avaliar os efeitos da reforma agrária sobre a renda, a migração e a segurança alimentar exige dados e um desenho de pesquisa adequados a cada pergunta.</p>
         </section>
 
         <section id="referencias">
-            <h2>11. 📚 Referências utilizadas na aplicação</h2>
+            <h2>16. Referências</h2>
             <p>Os principais dados, conceitos e citações apresentados neste projeto foram construídos com base nas fontes abaixo:</p>
             <ul class="reference-list">
-                <li><strong>Constituição Federal de 1988</strong> – Artigos 5º, 184, 186 (Função Social da Propriedade).</li>
+                <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art184">Constituição Federal de 1988</a> – Arts. 184 a 186, desapropriação e função social da propriedade rural.</li>
+                <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8629compilado.htm">Lei nº 8.629/1993</a> – Arts. 6º e 9º, produtividade e função social.</li>
+                <li><a href="https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=513467&amp;ori=1">STF, ADI 3.865</a> – Julgamento sobre propriedade produtiva e função social.</li>
+                <li><a href="https://legis.senado.leg.br/norma/542128/publicacao/15770545">Lei nº 601/1850</a> – Terras devolutas, legitimação de posses e revalidação de sesmarias.</li>
+                <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11326.htm">Lei nº 11.326/2006</a> – Critérios legais da agricultura familiar.</li>
+                <li><a href="https://biblioteca.ibge.gov.br/visualizacao/periodicos/3096/agro_2017_resultados_definitivos.pdf">IBGE, Censo Agropecuário 2017</a> – Agricultura familiar e distribuição dos estabelecimentos por faixa de área.</li>
                 <li><strong>MapBiomas Brasil</strong> – Série histórica (1985–2024) sobre uso e cobertura da terra.</li>
-                <li><strong>Comissão Pastoral da Terra (CPT)</strong> – Relatório Conflitos no Campo Brasil 2024 / dados 2023.</li>
-                <li><strong>IBGE</strong> – Estudos sobre áreas urbanizadas (2019) e imóveis vazios (Censo 2022).</li>
-                <li><strong>Observatório Brasileiro de Políticas Públicas para População em Situação de Rua (OBPopRua/UFMG)</strong> – Boletim março/2025.</li>
+                <li><a href="https://cptnacional.org.br/caderno/conflitos-no-campo-brasil-2025/">CEDOC Dom Tomás Balduino – CPT, Conflitos no Campo Brasil 2025</a> – Edição publicada em 2026.</li>
+                <li><a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html">IBGE, Censo Demográfico 2022</a> – Migração, população por situação do domicílio e rendimento na proposta de pesquisa.</li>
                 <li><strong>CAU/INCRA/CAR/CNIR</strong> – Bases fundiárias públicas utilizadas para identificar imóveis rurais.</li>
                 <li><strong>Decretos, leis complementares e normas do INCRA</strong> referentes a programas nacionais de Reforma Agrária.</li>
+                <li><a href="https://ideas.repec.org/a/oup/ajagec/v100y2018i3p732-761..html">İşcan (2018)</a> – Reforma agrária e mudança estrutural no Japão, na Coreia do Sul e em Taiwan.</li>
+                <li><a href="https://www.gov.br/incra/pt-br/centrais-de-conteudos/publicacoes/assentamentos_censo_revisado.pdf/@@display-file/file#page=2">Incra, Estabelecimentos da Reforma Agrária no Censo Agropecuário 2017</a> – Produção, renda, assistência e organização coletiva.</li>
+                <li><a href="https://www.gov.br/incra/pt-br/assuntos/governanca-fundiaria/relatorio-de-analise-de-mercados-de-terras/RAMT_SR14_AC_2025.pdf#page=58">Incra, Relatório de Análise de Mercado de Terras do Acre de 2025</a> – Estimativa do componente fundiário por família.</li>
+                <li><a href="https://socialsciences.scielo.org/scielo.php?pid=S1413-05802005000100001&amp;script=sci_arttext">Heredia e colaboradores</a> – Produção, comercialização e impactos regionais dos assentamentos.</li>
+                <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0134016">Schneider e Peres (2015)</a> – Conversão florestal em assentamentos na Amazônia.</li>
             </ul>
             <p>Outras referências e leituras complementares podem ser anexadas ao relatório final conforme novas fontes forem incorporadas.</p>
         </section>
 
         <section id="comentarios">
-            <h2>12. 💬 Deixe seu comentário!</h2>
+            <h2>17. Comentários</h2>
             <div class="comments-form-wrapper">
-                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdn6v6feU0wmQmpqz8quC2Dzcsx2xTtB6c18o6mirpgpUULqg/viewform?embedded=true" width="100%" height="781" frameborder="0" marginheight="0" marginwidth="0" allowfullscreen title="Formulário de Comentários">Carregando…</iframe>
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdn6v6feU0wmQmpqz8quC2Dzcsx2xTtB6c18o6mirpgpUULqg/viewform?embedded=true" height="781" loading="lazy" title="Formulário de comentários"></iframe>
             </div>
         </section>
+                </main>
+                <nav class="reading-nav" aria-label="Navegação entre capítulos" hidden>
+                    <a class="previous-chapter"><span>← Anterior</span><strong></strong></a>
+                    <a class="next-chapter"><span>Próximo →</span><strong></strong></a>
+                </nav>
+            </div>
+        </div>
+        <footer>Victor Hugo Sanches · UNISANTA 2025</footer>
     </div>
 
-    <!-- Chart.js (CDN) and app script: navigation toggle + charts -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
 </body>
-
-        <footer>
-            Victor Hugo Sanches - UNISANTA 2025
-        </footer>
-
 </html>
