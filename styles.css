@@ -88,37 +88,6 @@ button { font: inherit; }
   font-size: clamp(0.98rem, 1.4vw, 1.14rem);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin-top: 26px;
-}
-
-.hero-actions a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-size: 0.89rem;
-  font-weight: 700;
-}
-
-.hero-actions a:focus-visible { outline-color: #e4efc5; }
-
-.hero-primary {
-  padding: 9px 14px;
-  border-radius: 7px;
-  background: #e4efc5;
-  color: var(--forest);
-  text-decoration: none;
-}
-
-.hero-primary:hover { background: #f0f6df; }
-
-.hero-secondary { color: var(--paper); }
-
 .layout-split {
   display: grid;
   grid-template-columns: 17rem minmax(0, 1fr);
@@ -436,7 +405,6 @@ footer {
   .hero { border-radius: var(--radius); }
   .hero-copy { padding: 24px; }
   .hero-context { margin-bottom: 10px; }
-  .hero-actions { gap: 5px 13px; margin-top: 18px; }
   .hero-lead { margin-top: 13px; }
   .chart-card { padding: 12px; }
   .data-table { font-size: 0.86rem; }
@@ -446,6 +414,5 @@ footer {
 @media (max-width: 360px) {
   .hero-copy { padding-inline: 17px; }
   .hero h1 { font-size: 2.15rem; }
-  .hero-actions a { font-size: 0.81rem; }
   main > section { padding-inline: 15px; }
 }

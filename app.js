@@ -257,7 +257,7 @@
       menuToggle.focus();
     });
 
-    const controls = [...chapters.map(chapter => chapter.link), previous, next, ...qsa('.hero-actions a')];
+    const controls = [...chapters.map(chapter => chapter.link), previous, next];
     controls.forEach(control => control.addEventListener('click', followChapter));
 
     const initial = byHash.get(location.hash);
